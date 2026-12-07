@@ -34,6 +34,38 @@ export function Cover({ book, index = 0, alt = true }: { book: Pick<Book, "title
   );
 }
 
+// Decorative spines: [height %, width px, tone, band]
+const spines: [number, number, string, number][] = [
+  [86, 30, "a", 1], [72, 24, "b", 0], [92, 34, "c", 2], [78, 26, "d", 1], [68, 22, "a", 0], [84, 32, "b", 2], [74, 26, "c", 0],
+];
+const Spine = ({ s }: { s: [number, number, string, number] }) => (
+  <i className={`spine spine--${s[2]} spine--band${s[3]}`} style={{ height: `${s[0]}%`, width: s[1] }} aria-hidden="true" />
+);
+
+export function Bookcase({ books }: { books: Book[] }) {
+  return (
+    <div className="bookcase reveal" role="group" aria-label="The books">
+      <div className="bookcase__shelf">
+        {[spines[0], spines[1], spines[2]].map((s, i) => <Spine key={i} s={s} />)}
+        <i className="spine spine--lean" aria-hidden="true" />
+        {[spines[3], spines[4]].map((s, i) => <Spine key={i} s={s} />)}
+        <span className="bookend" aria-hidden="true" />
+        <span className="plant" aria-hidden="true"><i /><i /><i /><b /></span>
+        <span className="board" aria-hidden="true" />
+      </div>
+      <div className="bookcase__shelf bookcase__shelf--feature">
+        {books.map((b, i) => (
+          <Link key={b.id} to={`/books/${b.slug}`} className={`feature feature--${i}`} aria-label={`${b.title}: view book`}>
+            <Cover book={b} index={i} alt={false} />
+          </Link>
+        ))}
+        <i className="spine spine--lean spine--r" aria-hidden="true" />
+        <span className="board" aria-hidden="true" />
+      </div>
+    </div>
+  );
+}
+
 export const Loading = ({ label = "Loading…" }: { label?: string }) => <div className="state" role="status">{label}</div>;
 export const ErrorBox = ({ message }: { message: string }) => <div className="alert error" role="alert">{message}</div>;
 

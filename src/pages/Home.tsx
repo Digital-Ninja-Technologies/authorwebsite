@@ -1,6 +1,6 @@
 import { Link, useOutletContext } from "react-router-dom";
 import { api, type SiteSettings } from "../api";
-import { Cover, Endorsements } from "../components/ui";
+import { Bookcase, Endorsements, Cover } from "../components/ui";
 import { Seo } from "../components/Seo";
 import { fmtDate, money, useAsync } from "../lib";
 import { track } from "../analytics";
@@ -44,25 +44,15 @@ export default function Home() {
       <section className="hero" id="top">
         <div className="wrap hero__grid">
           <div>
-            <p className="eyebrow">Practitioner series · eBook &amp; hardback</p>
+            <p className="eyebrow">Third-party risk management</p>
             <h1>Most incidents arrive through a supplier. <em>Learn to see them coming.</em></h1>
-            <p className="lede hero__lede">Practitioner-grade third-party risk management: the lifecycle, the evidence, the escalation paths and the regulatory expectations behind them. Written for the people who have to make the call, not just cite the framework.</p>
+            <p className="lede hero__lede">Practical books, a podcast and consulting for the people who have to make the call.</p>
             <div className="hero__cta">
               <Link to="/consulting" className="btn" onClick={cta("home_hero")}>{consulting} <span className="arw" aria-hidden="true">→</span></Link>
               <Link to="/books" className="btn secondary">Browse books</Link>
             </div>
-            <dl className="spec">
-              <dt>Formats</dt><dd>E-copy · Hard copy</dd>
-              <dt>Series</dt><dd>{books.length ? `${books.length} volumes` : "Practitioner Series"}</dd>
-              <dt>Companion</dt><dd>Podcast, audio &amp; video</dd>
-              <dt>Advisory</dt><dd>TPRM · Cybersecurity · GRC</dd>
-            </dl>
-            {name && <p className="byline"><span className="dot" aria-hidden="true" style={{ transform: "rotate(45deg)" }} /> <span>Written by <strong>{name}</strong></span></p>}
           </div>
-          <div className="shelf" aria-hidden={books.length ? undefined : true}>
-            {books.slice(0, 3).map((b, i) => <div className="shelf__item" key={b.id}><Cover book={b} index={i} /></div>)}
-            <p className="mono shelf__cap">{books.length ? `Volumes I–${"I".repeat(Math.min(books.length, 3))} · eBook & hardback` : ""}</p>
-          </div>
+          <Bookcase books={books.slice(0, 3)} />
         </div>
       </section>
 
