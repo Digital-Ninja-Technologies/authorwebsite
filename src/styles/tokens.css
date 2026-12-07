@@ -15,9 +15,9 @@
   --muted: rgba(15,31,56,.64); --muted-dark: rgba(244,247,251,.68);
 }
 :root {
-  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --body: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --gut: clamp(20px, 5vw, 64px); --maxw: 1240px; --ease: cubic-bezier(.22,.61,.36,1);
   /* aliases used by dashboard + forms */
   --bg: var(--paper); --surface: var(--paper-2); --surface-2: var(--paper-3); --border: var(--rule);
