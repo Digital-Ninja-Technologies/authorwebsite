@@ -364,3 +364,25 @@ a .cover, a.cover-wrap, a.cover-wrap * { text-decoration: none; }
 .crumbs { font-family: var(--mono); font-size: .64rem; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); } .crumbs a { text-decoration: none; color: var(--brass-dp); } .crumbs a:hover { text-decoration: underline; }
 .post-hero { aspect-ratio: 2.4 / 1; overflow: hidden; margin-top: 2rem; max-height: 460px; }
 .post-body { padding-block: 2.5rem 1rem; display: flex; flex-direction: column; align-items: center; } .post-body .prose { width: 100%; } .post-body .share { width: 100%; max-width: 700px; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+
+/* shop (books page) */
+.shop { padding: 1.5rem 0 clamp(3rem, 6vw, 5rem); }
+.shop .crumbs { margin-bottom: 1rem; }
+.shop-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 2rem; margin-bottom: 1.2rem; } .shop-head h1 { font-size: clamp(1.8rem, 3vw, 2.4rem); } .shop-head p { font-size: .88rem; }
+.shop-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .7rem; background: var(--paper-2); border: 1px solid var(--rule); margin-bottom: 2rem; }
+.shop-views { display: flex; border: 1px solid var(--rule); } .shop-views button { background: none; border: 0; width: 36px; height: 34px; display: grid; place-items: center; cursor: pointer; } .shop-views button.on { background: var(--ink); } .shop-views svg { width: 14px; fill: var(--ink); } .shop-views .on svg { fill: var(--paper); }
+.shop-search { position: relative; flex: 1 1 200px; } .shop-search svg { position: absolute; left: .7rem; top: 50%; width: 14px; transform: translateY(-50%); fill: none; stroke: var(--muted); stroke-width: 1.6; }
+.shop-search input, .shop-sel select { width: 100%; padding: .55rem .8rem; border: 1px solid var(--rule); background: var(--paper); font: inherit; font-size: .88rem; border-radius: 2px; height: 36px; } .shop-search input { padding-left: 2.1rem; }
+.shop-pager { display: flex; align-items: center; gap: .4rem; margin-left: auto; font-size: .88rem; } .shop-pager button { width: 32px; height: 32px; border: 1px solid var(--rule); background: var(--paper); cursor: pointer; } .shop-pager button:disabled { opacity: .4; cursor: default; } .shop-pager span { padding: 0 .5rem; } .shop-pager i { font-style: normal; color: var(--muted); }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 2.4rem 1.6rem; }
+.shop-item { display: flex; flex-direction: column; gap: .8rem; } .shop-item__body { display: flex; flex-direction: column; flex: 1; gap: .35rem; }
+.shop-item__cat { font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); min-height: 1.2em; }
+.shop-item h3 { font-size: 1.05rem; line-height: 1.2; letter-spacing: -.015em; } .shop-item h3 a { text-decoration: none; color: var(--brass-dp); } .shop-item h3 a:hover { text-decoration: underline; }
+.shop-item__cover { display: block; order: -1; transition: transform .35s var(--ease); } .shop-item:hover .shop-item__cover { transform: translateY(-4px); }
+.shop-item__tags { display: flex; flex-wrap: wrap; gap: .3rem; } .shop-item__tags span { font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--rule); padding: .15rem .45rem; color: var(--muted); }
+.shop-item__foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: .7rem; border-top: 1px solid var(--rule-soft); }
+.shop-item__buy { font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--ink); padding: .4rem .7rem; transition: background .2s, color .2s; } .shop-item__buy:hover { background: var(--ink); color: var(--paper); }
+.shop-list { display: grid; gap: 1.6rem; } .shop-item.is-list { flex-direction: row; gap: 1.6rem; padding-bottom: 1.6rem; border-bottom: 1px solid var(--rule); } .shop-item.is-list .shop-item__cover { width: 130px; flex: 0 0 130px; order: 0; } .shop-item.is-list h3 { font-size: 1.4rem; } .shop-item__desc { max-width: 62ch; font-size: .95rem; }
+.shop-note { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); font-size: .92rem; }
+@media (max-width: 640px) { .shop-grid { grid-template-columns: repeat(2, 1fr); gap: 1.8rem 1rem; } .shop-pager { margin-left: 0; } }
+.shop-item__cover, .shop-item__cover * { text-decoration: none !important; }
