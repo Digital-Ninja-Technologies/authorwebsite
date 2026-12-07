@@ -418,3 +418,4 @@ code { font-size: .8rem; }
 .pod-hero__row { display: flex; align-items: center; justify-content: space-between; gap: 2rem; position: relative; z-index: 1; }
 .pod-mic { width: clamp(90px, 14vw, 170px); height: auto; flex: none; filter: drop-shadow(0 18px 24px rgba(0,0,0,.35)); }
 @media (max-width: 520px) { .pod-mic { width: 72px; } }
+.spotify { width: 100%; border: 0; border-radius: 12px; display: block; }

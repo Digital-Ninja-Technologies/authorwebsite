@@ -2,7 +2,7 @@ import type { Api, Transaction, Book, Endorsement, Episode, Order, Post, Publish
 import { seedBooks, seedEndorsements, seedEnquiries, seedEpisodes, seedOrders, seedPosts, seedSite } from "./mockData";
 
 // Mock layer: persists to localStorage so dashboard edits show on the public site.
-const KEY = "author-mock-db-v6";
+const KEY = "author-mock-db-v7";
 interface DB {
   books: Book[]; episodes: Episode[]; posts: Post[]; endorsements: Endorsement[];
   orders: Order[]; enquiries: typeof seedEnquiries; site: SiteSettings;

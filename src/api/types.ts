@@ -94,8 +94,8 @@ export interface Episode {
   id: string;
   title: string;
   description: string;
-  youtube_url: string;
-  audio_url?: string; // optional direct audio file; if set, audio episodes play natively
+  youtube_url: string; // video episodes only (empty for audio)
+  audio_url?: string; // audio episodes only: Spotify episode link (embedded) or a direct .mp3 file
   duration?: string; // e.g. "14 min"
   type: "audio" | "video";
   book_id?: string;

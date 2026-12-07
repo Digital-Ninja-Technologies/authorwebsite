@@ -4,7 +4,7 @@ import { api, type Episode as Ep, type SiteSettings } from "../api";
 import { ErrorBox, Loading } from "../components/ui";
 import { PostArt } from "../components/blog";
 import { Seo } from "../components/Seo";
-import { fmtDate, useAsync, youtubeId } from "../lib";
+import { fmtDate, spotifyEmbed, useAsync, youtubeId } from "../lib";
 import { track } from "../analytics";
 
 function Thumb({ ep }: { ep: Ep }) {
@@ -21,14 +21,21 @@ function Thumb({ ep }: { ep: Ep }) {
 }
 
 export function Player({ ep, autoplay }: { ep: Ep; autoplay?: boolean }) {
+  const hit = () => track("podcast_play", { episode: ep.id });
+  if (ep.type === "audio") {
+    const link = ep.audio_url ?? "";
+    const sp = spotifyEmbed(link);
+    if (sp) return <iframe className="spotify" src={sp} title={ep.title} height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" onLoad={hit} />;
+    if (/\.(mp3|m4a|wav|ogg)(\?|$)/i.test(link)) return <audio controls preload="none" src={link} autoPlay={autoplay} style={{ width: "100%" }} onPlay={hit} />;
+    return link ? <a className="btn" href={link} target="_blank" rel="noopener noreferrer" onClick={hit}>Listen to this episode</a> : null;
+  }
   const id = youtubeId(ep.youtube_url);
-  if (ep.type === "audio" && ep.audio_url) return <audio controls preload="none" src={ep.audio_url} autoPlay={autoplay} style={{ width: "100%" }} onPlay={() => track("podcast_play", { episode: ep.id })} />;
   if (id) return (
-    <div className="video" onClick={() => track("podcast_play", { episode: ep.id })}>
+    <div className="video" onClick={hit}>
       <iframe src={`https://www.youtube-nocookie.com/embed/${id}${autoplay ? "?autoplay=1" : ""}`} title={ep.title} loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowFullScreen />
     </div>
   );
-  return <a className="btn" href={ep.youtube_url} target="_blank" rel="noopener noreferrer">Listen on YouTube</a>;
+  return <a className="btn" href={ep.youtube_url} target="_blank" rel="noopener noreferrer">Watch on YouTube</a>;
 }
 
 export default function Podcast() {
@@ -63,7 +70,7 @@ export default function Podcast() {
         <div className="pod-art" aria-hidden="true"><div><b>TPRM</b><span>Podcast</span><i /></div></div>
         <div>
           <p className="lede" style={{ maxWidth: "62ch" }}>Welcome to the podcast on third-party risk. Each episode takes one idea from the books and pushes it into the messy part: live case studies, supplier incidents, regulatory expectations and what good practice looks like when the deadline is Friday.</p>
-          <p className="muted" style={{ marginTop: "1rem", maxWidth: "62ch" }}>Watch the full video conversations, or catch the short audio-first chapter reviews on the go.</p>
+          <p className="muted" style={{ marginTop: "1rem", maxWidth: "62ch" }}>Watch the full video conversations on YouTube, or listen to the short audio chapter reviews on Spotify.</p>
           <div className="row" style={{ marginTop: "1.5rem" }}>
             {site?.youtube_channel_url && <a className="btn" href={site.youtube_channel_url} target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a>}
             <Link className="btn secondary" to="/books">Read the books</Link>

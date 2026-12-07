@@ -13,8 +13,10 @@ export default function AdminPodcast() {
   async function save(e: FormEvent) {
     e.preventDefault(); setErr("");
     if (!edit?.title?.trim()) return setErr("Title is required.");
-    if (!youtubeId(edit.youtube_url ?? "") && !edit.audio_url?.trim()) return setErr("Paste a valid YouTube link, or add an audio file link for audio episodes.");
-    const s = await api.saveEpisode(edit);
+    const audio = edit.type === "audio";
+    if (audio && !/^https?:\/\//.test(edit.audio_url?.trim() ?? "")) return setErr("Paste the audio link (e.g. a Spotify episode link).");
+    if (!audio && !youtubeId(edit.youtube_url ?? "")) return setErr("Paste a valid YouTube link.");
+    const s = await api.saveEpisode(audio ? { ...edit, youtube_url: "" } : { ...edit, audio_url: "" });
     setData(edit.id ? data!.map((x) => (x.id === s.id ? s : x)) : [s, ...data!]); setEdit(null);
   }
   return (
@@ -27,14 +29,13 @@ export default function AdminPodcast() {
       {edit && <div className="dialog-backdrop" role="dialog" aria-modal="true" aria-label="Episode"><form className="dialog" style={{ maxWidth: 560, maxHeight: "92vh", overflow: "auto" }} onSubmit={save}>
         <h3>{edit.id ? "Edit episode" : "Add episode"}</h3>{err && <ErrorBox message={err} />}
         <Field label="Title">{(p) => <input {...p} value={edit.title} onChange={(e) => setEdit({ ...edit, title: e.target.value })} />}</Field>
-        <Field label="YouTube link" hint="Paste the video URL.">{(p) => <input {...p} value={edit.youtube_url} onChange={(e) => setEdit({ ...edit, youtube_url: e.target.value })} />}</Field>
-        <div className="form-grid">
-          <Field label="Audio file link (optional)" hint="Direct .mp3 link or an upload. Used by the audio player.">{(p) => <input {...p} value={edit.audio_url ?? ""} onChange={(e) => setEdit({ ...edit, audio_url: e.target.value })} />}</Field>
-          <Field label="Duration" hint='e.g. "14 min"'>{(p) => <input {...p} value={edit.duration ?? ""} onChange={(e) => setEdit({ ...edit, duration: e.target.value })} />}</Field>
-        </div>
+        <Field label="Type">{(p) => <select {...p} value={edit.type} onChange={(e) => setEdit({ ...edit, type: e.target.value as Episode["type"] })}><option value="audio">Audio podcast</option><option value="video">Video podcast</option></select>}</Field>
+        {edit.type === "audio"
+          ? <Field label="Audio link" hint="Spotify episode link (embedded on the site) or a direct .mp3 file.">{(p) => <input {...p} placeholder="https://open.spotify.com/episode/..." value={edit.audio_url ?? ""} onChange={(e) => setEdit({ ...edit, audio_url: e.target.value })} />}</Field>
+          : <Field label="YouTube link" hint="Paste the video URL.">{(p) => <input {...p} value={edit.youtube_url} onChange={(e) => setEdit({ ...edit, youtube_url: e.target.value })} />}</Field>}
+        <Field label="Duration" hint='e.g. "14 min"'>{(p) => <input {...p} value={edit.duration ?? ""} onChange={(e) => setEdit({ ...edit, duration: e.target.value })} />}</Field>
         <Field label="Description">{(p) => <textarea {...p} value={edit.description} onChange={(e) => setEdit({ ...edit, description: e.target.value })} />}</Field>
         <div className="form-grid">
-          <Field label="Type">{(p) => <select {...p} value={edit.type} onChange={(e) => setEdit({ ...edit, type: e.target.value as Episode["type"] })}><option value="audio">Audio</option><option value="video">Video</option></select>}</Field>
           <Field label="Date">{(p) => <input {...p} type="date" value={edit.published_at} onChange={(e) => setEdit({ ...edit, published_at: e.target.value })} />}</Field>
           <Field label="Related book">{(p) => <select {...p} value={edit.book_id ?? ""} onChange={(e) => setEdit({ ...edit, book_id: e.target.value })}><option value="">None</option>{books?.map((b) => <option key={b.id} value={b.id}>{b.title}</option>)}</select>}</Field>
           <Field label="Chapter">{(p) => <input {...p} value={edit.chapter} onChange={(e) => setEdit({ ...edit, chapter: e.target.value })} />}</Field>
