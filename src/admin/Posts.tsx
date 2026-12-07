@@ -17,12 +17,12 @@ export default function Posts() {
         <Link className="btn" to="/admin/posts/new">Create post</Link>
       </Head>
       {loading && <Loading />}{error && <ErrorBox message={error} />}
-      {data && <div className="table-wrap"><table><thead><tr><th>Title</th><th>Status</th><th>Date</th><th></th></tr></thead>
-        <tbody>{rows.map((p) => <tr key={p.id}><td><strong>{p.title}</strong></td><td><Badge v={p.status} /></td><td>{fmtDate(p.published_at ?? p.updated_at)}</td>
+      {data && <div className="table-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Date</th><th></th></tr></thead>
+        <tbody>{rows.map((p) => <tr key={p.id}><td><strong>{p.title}</strong></td><td>{p.category}</td><td><Badge v={p.status} /></td><td>{fmtDate(p.published_at ?? p.updated_at)}</td>
           <td className="row"><Link className="btn ghost small" to={`/admin/posts/${p.id}`}>Edit</Link>
             <button className="btn ghost small" onClick={() => toggle(p)}>{p.status === "published" ? "Unpublish" : "Publish"}</button>
             <button className="btn danger small" onClick={() => setDel(p)}>Delete</button></td></tr>)}
-          {!rows.length && <tr><td colSpan={4} className="muted">No posts.</td></tr>}</tbody></table></div>}
+          {!rows.length && <tr><td colSpan={5} className="muted">No posts.</td></tr>}</tbody></table></div>}
       {del && <Confirm title="Delete post permanently?" body={`“${del.title}” will be removed and cannot be recovered. To take it offline but keep it, use Unpublish instead.`} onCancel={() => setDel(null)}
         onConfirm={async () => { await api.deletePost(del.id); setData(data!.filter((x) => x.id !== del.id)); setDel(null); }} />}
     </>
@@ -52,7 +52,7 @@ export function PostEditor() {
   const { data, loading } = useAsync(async () => (id === "new" ? null : api.adminPost(id)), [id]);
   const [p, setP] = useState<Partial<Post> | null>(null);
   const [err, setErr] = useState(""); const [msg, setMsg] = useState(""); const [busy, setBusy] = useState(false);
-  useEffect(() => { setP(data ?? { title: "", subtitle: "", summary: "", body: "", status: "draft", slug: "", cover_url: "", seo_title: "", seo_description: "" }); }, [data]);
+  useEffect(() => { setP(data ?? { title: "", subtitle: "", category: "TPRM", summary: "", body: "", status: "draft", slug: "", cover_url: "", seo_title: "", seo_description: "" }); }, [data]);
   if (loading || !p) return <Loading />;
   const set = <K extends keyof Post>(k: K, v: Post[K]) => setP({ ...p, [k]: v });
 
@@ -74,6 +74,12 @@ export function PostEditor() {
       {err && <ErrorBox message={err} />}{msg && <div className="alert ok" role="status">{msg}</div>}
       <Field label="Title">{(x) => <input {...x} value={p.title} onChange={(e) => set("title", e.target.value)} />}</Field>
       <Field label="Subtitle">{(x) => <input {...x} value={p.subtitle ?? ""} onChange={(e) => set("subtitle", e.target.value)} />}</Field>
+      <div className="form-grid">
+        <Field label="Category" hint="Type a new one or reuse an existing category.">{(x) => <input {...x} list="cats" value={p.category ?? ""} onChange={(e) => set("category", e.target.value)} />}</Field>
+        <Field label="Author">{(x) => <input {...x} value={p.author ?? ""} onChange={(e) => set("author", e.target.value)} />}</Field>
+      </div>
+      <datalist id="cats">{["TPRM", "Regulation", "Cybersecurity", "GRC", "Resilience"].map((c) => <option key={c} value={c} />)}</datalist>
+      <label className="row" style={{ marginBottom: "1rem" }}><input type="checkbox" checked={!!p.featured} onChange={(e) => set("featured", e.target.checked)} /> Feature on the blog home</label>
       <Field label="Summary" hint="Shown in the post list and used for sharing.">{(x) => <textarea {...x} style={{ minHeight: 80 }} value={p.summary} onChange={(e) => set("summary", e.target.value)} />}</Field>
       <RichText value={p.body ?? ""} onChange={(h) => set("body", h)} />
       <div className="field"><label>Cover image</label><div className="row">{p.cover_url && <img src={p.cover_url} alt="Cover" style={{ height: 60, borderRadius: 4 }} />}<UploadButton label="Upload cover" accept="image/*" onDone={(u) => set("cover_url", u)} /></div></div>

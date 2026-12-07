@@ -50,7 +50,7 @@ Order       id, buyer_name, buyer_email, items[{book_id,title?,format,qty,unit_p
             shipping_address?{name,line1,line2?,city,postcode,country,phone?}, fulfilment_status(to_ship|shipped|delivered|n/a), tracking_note?, download_url?, created_at
 Enquiry     id, name, email, organisation, role, topic, message, status(new|handled), created_at
 Episode     id, title, description, youtube_url, type(audio|video), book_id?, chapter?, published_at
-Post        id, slug, title, subtitle?, summary, body(HTML), cover_url?, status(draft|published|unpublished), seo_title?, seo_description?, published_at?, updated_at
+Post        id, slug, title, subtitle?, summary, category, author?, featured?, views? (optional, for "Most popular"), body(HTML), cover_url?, status(draft|published|unpublished), seo_title?, seo_description?, published_at?, updated_at
 Endorsement id, reviewer_name, reviewer_title, organisation, quote, book_id?, status(draft|published)
 ```
 Post `body` and Book `sample_chapter_html` are HTML limited to: `p h2 h3 h4 ul ol li a strong em blockquote br img figure figcaption`. The frontend sanitises on save and on render; please also sanitise server-side.

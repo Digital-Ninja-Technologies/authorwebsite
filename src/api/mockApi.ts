@@ -2,7 +2,7 @@ import type { Api, Book, Endorsement, Episode, Order, Post, PublishStatus, SiteS
 import { seedBooks, seedEndorsements, seedEnquiries, seedEpisodes, seedOrders, seedPosts, seedSite } from "./mockData";
 
 // Mock layer: persists to localStorage so dashboard edits show on the public site.
-const KEY = "author-mock-db-v2";
+const KEY = "author-mock-db-v3";
 interface DB {
   books: Book[]; episodes: Episode[]; posts: Post[]; endorsements: Endorsement[];
   orders: Order[]; enquiries: typeof seedEnquiries; site: SiteSettings;
@@ -118,7 +118,7 @@ export const mockApi: Api = {
   async savePost(p) {
     await needAuth();
     const saved = upsert(db.posts, { ...p, updated_at: today() }, () => ({
-      id: "", slug: "", title: "", summary: "", body: "", status: "draft" as PublishStatus, updated_at: today(),
+      id: "", slug: "", title: "", summary: "", category: "TPRM", body: "", status: "draft" as PublishStatus, updated_at: today(),
     } as Post));
     if (!saved.slug) saved.slug = slugify(saved.title);
     if (saved.status === "published" && !saved.published_at) saved.published_at = today();

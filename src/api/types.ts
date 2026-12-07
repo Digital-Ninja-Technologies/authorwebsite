@@ -93,6 +93,10 @@ export interface Post {
   title: string;
   subtitle?: string;
   summary: string;
+  category: string;
+  author?: string;
+  featured?: boolean; // shown in the large banner on the blog home
+  views?: number; // optional; powers "Most popular"
   body: string; // sanitised HTML
   cover_url?: string;
   status: PublishStatus;

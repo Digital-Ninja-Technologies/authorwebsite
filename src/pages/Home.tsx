@@ -3,6 +3,7 @@ import { api, type SiteSettings } from "../api";
 import { Bookcase, Endorsements, Cover } from "../components/ui";
 import { Seo } from "../components/Seo";
 import { fmtDate, money, useAsync } from "../lib";
+import { PostCard } from "../components/blog";
 import { track } from "../analytics";
 
 const chain = [
@@ -187,14 +188,7 @@ export default function Home() {
               <div><p className="eyebrow">Writing &amp; thought leadership</p><h2 id="ins-h">Notes from<br />the register.</h2></div>
               <p className="shead__note">Short, practical pieces on supplier risk, governance and regulatory assurance, written between book chapters.</p>
             </div>
-            <div className="ins__grid">
-              {posts.slice(0, 4).map((p) => (
-                <Link className="post reveal" to={`/blog/${p.slug}`} key={p.id}>
-                  <p className="mono post__cat">Article</p><h3>{p.title}</h3><p>{p.summary}</p>
-                  <span className="post__foot"><span>{fmtDate(p.published_at)}</span><span aria-hidden="true">→</span></span>
-                </Link>
-              ))}
-            </div>
+            <div className="pgrid">{posts.slice(0, 3).map((p) => <PostCard key={p.id} post={p} />)}</div>
             <div className="ins__more"><Link to="/blog" className="btn secondary">Read all articles <span className="arw" aria-hidden="true">→</span></Link></div>
           </div>
         </section>
