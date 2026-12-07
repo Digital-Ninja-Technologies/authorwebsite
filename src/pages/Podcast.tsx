@@ -46,7 +46,17 @@ export default function Podcast() {
     <>
       <Seo title="Podcast" description="Video conversations and audio chapter reviews on third-party risk management." />
       <section className="pod-hero dark">
-        <div className="wrap"><div className="pod-hero__box"><p className="eyebrow">The podcast</p><h1>The TPRM Podcast</h1></div></div>
+        <div className="wrap pod-hero__row"><div className="pod-hero__box"><p className="eyebrow">The podcast</p><h1>The TPRM Podcast</h1></div>
+          <svg className="pod-mic" viewBox="0 0 200 260" role="img" aria-label="Podcast microphone illustration">
+            <ellipse cx="100" cy="246" rx="62" ry="8" fill="rgba(0,0,0,.25)" />
+            <rect x="92" y="196" width="16" height="44" fill="#B4863F" />
+            <rect x="60" y="238" width="80" height="8" rx="4" fill="#D8B47B" />
+            <path d="M44 112v18a56 56 0 0 0 112 0v-18" fill="none" stroke="#D8B47B" strokeWidth="8" strokeLinecap="round" />
+            <rect x="68" y="20" width="64" height="130" rx="32" fill="#EFEDE6" />
+            <g stroke="#0B1F22" strokeWidth="3" opacity=".55"><path d="M68 54h64M68 76h64M68 98h64M68 120h64" /><path d="M100 20v130" /></g>
+            <rect x="68" y="20" width="64" height="130" rx="32" fill="none" stroke="#B4863F" strokeWidth="5" />
+            <g fill="none" stroke="#D8B47B" strokeWidth="4" strokeLinecap="round" opacity=".7"><path d="M20 70q-10 40 0 80" /><path d="M180 70q10 40 0 80" /><path d="M6 56q-18 54 0 108" opacity=".45" /><path d="M194 56q18 54 0 108" opacity=".45" /></g>
+          </svg></div>
       </section>
 
       <section className="pod-intro wrap">

@@ -415,3 +415,6 @@ code { font-size: .8rem; }
 .aud__play { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--ink); background: none; display: grid; place-items: center; cursor: pointer; transition: background .2s; } .aud__play svg { width: 12px; margin-left: 3px; fill: var(--ink); } .aud__play:hover, .aud__play[aria-expanded="true"] { background: var(--ink); } .aud__play:hover svg, .aud__play[aria-expanded="true"] svg { fill: var(--paper); }
 .aud__main h3 { margin: .2rem 0 .5rem; font-size: 1.35rem; } .aud__main h3 a { text-decoration: none; } .aud__main h3 a:hover { color: var(--brass-dp); } .aud__meta { text-align: right; white-space: nowrap; }
 @media (max-width: 640px) { .aud__row { grid-template-columns: auto 1fr; } .aud__meta { grid-column: 2; text-align: left; } }
+.pod-hero__row { display: flex; align-items: center; justify-content: space-between; gap: 2rem; position: relative; z-index: 1; }
+.pod-mic { width: clamp(90px, 14vw, 170px); height: auto; flex: none; filter: drop-shadow(0 18px 24px rgba(0,0,0,.35)); }
+@media (max-width: 520px) { .pod-mic { width: 72px; } }
