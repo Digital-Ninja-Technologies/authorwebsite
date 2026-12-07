@@ -13,7 +13,7 @@ export default function AdminLayout() {
   const [ok, setOk] = useState(false);
   useEffect(() => { document.documentElement.dataset.theme = "dark-gold"; api.adminOrders().then(() => setOk(true)).catch(() => nav("/admin/login")); }, [nav]);
   if (!ok) return null;
-  const links = [["books", "Books"], ["orders", "Orders"], ["enquiries", "Enquiries"], ["podcast", "Podcast"], ["posts", "Blog"], ["endorsements", "Endorsements"], ["settings", "Settings"]];
+  const links = [["books", "Books"], ["orders", "Orders"], ["transactions", "Transactions"], ["enquiries", "Enquiries"], ["podcast", "Podcast"], ["posts", "Blog"], ["endorsements", "Endorsements"], ["settings", "Settings"]];
   return (
     <div className="admin">
       <nav className="admin-side" aria-label="Dashboard">

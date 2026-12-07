@@ -139,6 +139,13 @@ export const seedOrders: Order[] = [
   },
 ];
 
+seedOrders.push(
+  { id: "o1003", buyer_name: "Ngozi Eze", buyer_email: "ngozi@example.com", items: [{ book_id: "b3", title: "At Scale", format: "ebook", qty: 1, unit_price: 15 }], total: 15, currency: "USD", payment_ref: "pi_mock_003", status: "paid", fulfilment_status: "n/a", download_url: "#mock-download", created_at: "2026-12-01" },
+  { id: "o1004", buyer_name: "Femi Adeyemi", buyer_email: "femi@example.com", items: [{ book_id: "b1", title: "Foundations", format: "hardcopy", qty: 2, unit_price: 29 }], total: 58, currency: "USD", payment_ref: "pi_mock_004", status: "paid", shipping_address: { name: "Femi Adeyemi", line1: "12 Sample Road", city: "Abuja", postcode: "900001", country: "Nigeria" }, fulfilment_status: "shipped", tracking_note: "DHL 123456", created_at: "2026-12-02" },
+  { id: "o1005", buyer_name: "Sade Bakare", buyer_email: "sade@example.com", items: [{ book_id: "b2", title: "In Practice", format: "ebook", qty: 1, unit_price: 15 }], total: 15, currency: "USD", payment_ref: "pi_mock_005", status: "refunded", fulfilment_status: "n/a", created_at: "2026-12-03" },
+  { id: "o1006", buyer_name: "Kunle Ojo", buyer_email: "kunle@example.com", items: [{ book_id: "b2", title: "In Practice", format: "hardcopy", qty: 1, unit_price: 29 }], total: 29, currency: "USD", payment_ref: "pi_mock_006", status: "failed", fulfilment_status: "n/a", created_at: "2026-12-04" },
+);
+
 export const seedEnquiries: Enquiry[] = [
   {
     id: "q1",

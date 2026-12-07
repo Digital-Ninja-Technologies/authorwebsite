@@ -1,8 +1,8 @@
-import type { Api, Book, Endorsement, Episode, Order, Post, PublishStatus, SiteSettings } from "./types";
+import type { Api, Transaction, Book, Endorsement, Episode, Order, Post, PublishStatus, SiteSettings } from "./types";
 import { seedBooks, seedEndorsements, seedEnquiries, seedEpisodes, seedOrders, seedPosts, seedSite } from "./mockData";
 
 // Mock layer: persists to localStorage so dashboard edits show on the public site.
-const KEY = "author-mock-db-v4";
+const KEY = "author-mock-db-v5";
 interface DB {
   books: Book[]; episodes: Episode[]; posts: Post[]; endorsements: Endorsement[];
   orders: Order[]; enquiries: typeof seedEnquiries; site: SiteSettings;
@@ -91,6 +91,16 @@ export const mockApi: Api = {
   },
   async deleteBook(id) { await needAuth(); db.books = db.books.filter((b) => b.id !== id); persist(); },
   async adminOrders() { return needAuth() ?? wait(db.orders); },
+  async adminTransactions() {
+    await needAuth();
+    const map = { paid: "succeeded", pending: "pending", failed: "failed", cancelled: "failed", refunded: "refunded" } as const;
+    const tx: Transaction[] = db.orders.map((o) => ({
+      id: "tx_" + o.id, order_id: o.id, payment_ref: o.payment_ref, amount: o.total, currency: o.currency, status: map[o.status], method: "card",
+      buyer_name: o.buyer_name, buyer_email: o.buyer_email, created_at: o.created_at,
+      description: o.items.map((i) => `${i.title ?? i.book_id} (${i.format === "ebook" ? "e-copy" : "hard copy"}) × ${i.qty}`).join(", "),
+    }));
+    return wait(tx.sort((a, b) => b.created_at.localeCompare(a.created_at)));
+  },
   async adminOrder(id) {
     const o = db.orders.find((x) => x.id === id);
     return o ? wait(o) : fail("Order not found");

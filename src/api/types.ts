@@ -47,11 +47,25 @@ export interface Order {
   total: number;
   currency: string;
   payment_ref: string;
-  status: "paid" | "pending" | "failed" | "cancelled";
+  status: "paid" | "pending" | "failed" | "cancelled" | "refunded";
   shipping_address?: ShippingAddress;
   fulfilment_status: FulfilmentStatus;
   tracking_note?: string;
   download_url?: string;
+  created_at: string;
+}
+
+export interface Transaction {
+  id: string;
+  order_id: string;
+  payment_ref: string; // Stripe payment intent / charge id
+  amount: number;
+  currency: string;
+  status: "succeeded" | "pending" | "failed" | "refunded";
+  method: string; // e.g. "card"
+  buyer_name: string;
+  buyer_email: string;
+  description: string;
   created_at: string;
 }
 
@@ -157,6 +171,7 @@ export interface Api {
   deleteBook(id: string): Promise<void>;
   adminOrders(): Promise<Order[]>;
   adminOrder(id: string): Promise<Order>;
+  adminTransactions(): Promise<Transaction[]>;
   updateOrder(id: string, patch: Partial<Pick<Order, "fulfilment_status" | "tracking_note">>): Promise<Order>;
   resendDownload(id: string): Promise<void>;
   adminEnquiries(): Promise<Enquiry[]>;

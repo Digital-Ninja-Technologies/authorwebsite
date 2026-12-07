@@ -45,6 +45,7 @@ export const liveApi: Api = {
   deleteBook: (id) => send("DELETE", `/books/${id}`),
   adminOrders: () => get("/orders"),
   adminOrder: (id) => get(`/orders/${id}`),
+  adminTransactions: () => get("/transactions"),
   updateOrder: (id, p) => send("PATCH", `/orders/${id}`, p),
   resendDownload: (id) => send("POST", `/orders/${id}/resend-download`),
   adminEnquiries: () => get("/enquiries"),

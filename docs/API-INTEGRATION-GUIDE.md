@@ -30,6 +30,7 @@ The frontend only talks to the API through `src/api/liveApi.ts`. Set `VITE_API_M
 | POST | `/auth/login`, `/auth/logout` | |
 | POST / PUT / DELETE | `/books`, `/books/:id` | `PUT` receives the full object; set `status` to publish/unpublish |
 | GET | `/orders`, `/orders/:id` | |
+| GET | `/transactions` | `Transaction[]` (payments from Stripe, newest first): `id, order_id, payment_ref, amount, currency, status(succeeded\|pending\|failed\|refunded), method, buyer_name, buyer_email, description, created_at`. Update from Stripe webhooks, including refunds. |
 | PATCH | `/orders/:id` | `{ fulfilment_status?: "to_ship"\|"shipped"\|"delivered", tracking_note? }` |
 | POST | `/orders/:id/resend-download` | re-sends the e-book link |
 | GET / PATCH | `/enquiries`, `/enquiries/:id` | `{ status: "handled" }` |

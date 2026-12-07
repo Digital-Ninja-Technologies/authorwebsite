@@ -19,6 +19,7 @@ import AdminLayout from "./admin/AdminLayout";
 import Login from "./admin/Login";
 import AdminBooks, { BookForm } from "./admin/Books";
 import Orders, { OrderDetail } from "./admin/Orders";
+import Transactions from "./admin/Transactions";
 import Enquiries from "./admin/Enquiries";
 import AdminPodcast from "./admin/Podcast";
 import Posts, { PostEditor } from "./admin/Posts";
@@ -56,6 +57,7 @@ createRoot(document.getElementById("root")!).render(
           <Route path="books/:id" element={<BookForm />} />
           <Route path="orders" element={<Orders />} />
           <Route path="orders/:id" element={<OrderDetail />} />
+          <Route path="transactions" element={<Transactions />} />
           <Route path="enquiries" element={<Enquiries />} />
           <Route path="podcast" element={<AdminPodcast />} />
           <Route path="posts" element={<Posts />} />
