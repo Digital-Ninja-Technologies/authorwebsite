@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { api, type Format } from "../api";
-import { Endorsements, ErrorBox, Loading } from "../components/ui";
+import { Cover, Endorsements, ErrorBox, Loading } from "../components/ui";
 import { Seo } from "../components/Seo";
 import { money, useAsync } from "../lib";
 import { track } from "../analytics";
@@ -23,13 +23,13 @@ export default function Book() {
 
   return (
     <>
-      <Seo title={book.title} description={book.description} image={book.cover_url.startsWith("data:") ? undefined : book.cover_url} type="book" />
+      <Seo title={book.title} description={book.description} image={book.cover_url || undefined} type="book" />
       <section className="section">
         <div className="container book-detail">
-          <img src={book.cover_url} alt={`Cover of ${book.title}`} width={400} height={560} />
+          <Cover book={book} />
           <div>
             {book.series && <p className="eyebrow">{book.series}</p>}
-            <h1 style={{ fontSize: "2.4rem" }}>{book.title}</h1>
+            <h1>{book.title}</h1>
             {book.subtitle && <p className="lead muted">{book.subtitle}</p>}
             <p>{book.description}</p>
             <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
@@ -45,10 +45,10 @@ export default function Book() {
                 ))}
               </div>
             </fieldset>
-            <button className="btn" onClick={buy}>Buy {format === "ebook" ? "e-copy" : "hard copy"}</button>
+            <button className="btn" onClick={buy}>Buy {format === "ebook" ? "e-copy" : "hard copy"} <span className="arw" aria-hidden="true">→</span></button>
             {book.contents.length > 0 && (
               <div style={{ marginTop: "2.5rem" }}>
-                <h3>Contents</h3>
+                <p className="eyebrow">Inside</p>
                 <ol className="contents muted">{book.contents.map((c) => <li key={c}>{c}</li>)}</ol>
               </div>
             )}

@@ -11,7 +11,7 @@ export default function Podcast() {
     <section className="section">
       <Seo title="Podcast" description="Audio-first chapter reviews and conversations on third-party risk management." />
       <div className="container narrow">
-        <p className="eyebrow">Podcast</p><h1 style={{ fontSize: "2.4rem" }}>Episodes</h1>
+        <p className="eyebrow">Podcast</p><h1 >Episodes</h1>
         {loading && <Loading />}{error && <ErrorBox message={error} />}
         {data?.map((e) => (
           <div className="list-item" key={e.id}>
@@ -39,7 +39,7 @@ export function Episode() {
     <section className="section"><div className="container narrow stack">
       <Seo title={ep.title} description={ep.description} />
       <p className="eyebrow">Podcast · {fmtDate(ep.published_at)}</p>
-      <h1 style={{ fontSize: "2.2rem" }}>{ep.title}</h1>
+      <h1 >{ep.title}</h1>
       {vid ? (
         <div className="video" onClick={() => track("podcast_play", { episode: ep.id })}>
           <iframe src={`https://www.youtube-nocookie.com/embed/${vid}`} title={ep.title} loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowFullScreen />

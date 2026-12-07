@@ -37,7 +37,7 @@ export default function Settings() {
       </div>
       <div className="card stack" style={{ margin: "1.25rem 0" }}><h3>Podcast &amp; theme</h3>
         <Field label="YouTube channel URL">{(p) => <input {...p} value={s.youtube_channel_url} onChange={(e) => set("youtube_channel_url", e.target.value)} />}</Field>
-        <Field label="Theme">{(p) => <select {...p} value={s.theme} onChange={(e) => set("theme", e.target.value as SiteSettings["theme"])}><option value="dark-gold">Dark &amp; gold</option><option value="blue-white">Refined blue &amp; white</option></select>}</Field>
+        <Field label="Theme">{(p) => <select {...p} value={s.theme} onChange={(e) => set("theme", e.target.value as SiteSettings["theme"])}><option value="dark-gold">Editorial ink &amp; brass</option><option value="blue-white">Refined blue &amp; white</option></select>}</Field>
       </div>
       <button className="btn">Save settings</button>
     </form>

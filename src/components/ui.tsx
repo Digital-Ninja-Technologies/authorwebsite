@@ -18,21 +18,35 @@ export function Field({ label, error, hint, children }: {
   );
 }
 
+const variants = ["", "cover--paper", "cover--deep"];
+export function Cover({ book, index = 0, alt = true }: { book: Pick<Book, "title" | "subtitle" | "series" | "cover_url">; index?: number; alt?: boolean }) {
+  if (book.cover_url) return <span className="cover-wrap"><img className="cover-img" src={book.cover_url} alt={alt ? `Cover of ${book.title}` : ""} loading="lazy" /></span>;
+  const label = book.series.split("·").pop()?.trim() || "TPRM";
+  return (
+    <span className="cover-wrap" role={alt ? "img" : undefined} aria-label={alt ? `Cover of ${book.title}` : undefined} aria-hidden={alt ? undefined : true}>
+      <span className={`cover ${variants[index % 3]}`}>
+        <span className="cover__kicker">{label}</span>
+        <span className="cover__marks">{[0, 1, 2].map((n) => <i key={n} className={n === index % 3 ? "on" : ""} />)}</span>
+        <span className="cover__body"><span className="cover__rule" style={{ display: "block" }} /><span className="cover__title" style={{ display: "block" }}>{book.title}</span>{book.subtitle && <span className="cover__sub" style={{ display: "block" }}>{book.subtitle}</span>}</span>
+        <span className="cover__foot">TPRM</span>
+      </span>
+    </span>
+  );
+}
+
 export const Loading = ({ label = "Loading…" }: { label?: string }) => <div className="state" role="status">{label}</div>;
 export const ErrorBox = ({ message }: { message: string }) => <div className="alert error" role="alert">{message}</div>;
 
-export function BookCard({ book }: { book: Book }) {
+export function BookCard({ book, index = 0 }: { book: Book; index?: number }) {
   return (
-    <article className="book-card">
-      <Link to={`/books/${book.slug}`}>
-        <img src={book.cover_url} alt={`Cover of ${book.title}`} loading="lazy" width={400} height={560} />
-      </Link>
-      {book.series && <span className="muted" style={{ fontSize: ".8rem" }}>{book.series}</span>}
+    <article className="book-card reveal">
+      <Link to={`/books/${book.slug}`}><Cover book={book} index={index} /></Link>
+      {book.series && <span className="mono muted" style={{ marginTop: ".6rem" }}>{book.series}</span>}
       <h3><Link to={`/books/${book.slug}`} style={{ color: "inherit" }}>{book.title}</Link></h3>
       <div className="price">
         {money(book.ebook_price, book.currency)} e-copy{book.hardcopy_available && <> · {money(book.hardcopy_price, book.currency)} hard copy</>}
       </div>
-      <Link to={`/books/${book.slug}`} className="btn small" style={{ alignSelf: "flex-start" }}>Buy</Link>
+      <Link to={`/books/${book.slug}`} className="btn small" style={{ alignSelf: "flex-start", marginTop: ".4rem" }}>Buy <span className="arw" aria-hidden="true">→</span></Link>
     </article>
   );
 }
@@ -44,11 +58,10 @@ export function Endorsements({ items, bookId }: { items: Endorsement[]; bookId?:
   return (
     <section className="section" aria-labelledby="endorse-h">
       <div className="container">
-        <p className="eyebrow">Endorsements</p>
-        <h2 id="endorse-h">What senior leaders say</h2>
+        <div className="shead"><div><p className="eyebrow">Endorsements</p><h2 id="endorse-h">What senior<br />leaders say.</h2></div></div>
         <div className="quotes">
           {list.map((e) => (
-            <blockquote key={e.id} className="card quote" style={{ margin: 0 }}>
+            <blockquote key={e.id} className="card quote reveal">
               <p>“{e.quote}”</p>
               <cite>{e.reviewer_name}, {e.reviewer_title}, {e.organisation}</cite>
             </blockquote>

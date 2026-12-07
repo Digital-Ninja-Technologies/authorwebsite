@@ -17,7 +17,7 @@ export default function AdminLayout() {
   return (
     <div className="admin">
       <nav className="admin-side" aria-label="Dashboard">
-        <span className="wordmark">Dashboard</span>
+        <span className="wordmark"><span className="brand__mark" aria-hidden="true" style={{ width: 24, height: 24 }} /><span>TPRM<small>Dashboard</small></span></span>
         {links.map(([p, l]) => <NavLink key={p} to={`/admin/${p}`}>{l}</NavLink>)}
         <a href="#/" style={{ marginTop: "1.5rem" }}>View site ↗</a>
         <a href="#/admin/login" onClick={() => api.logout()}>Sign out</a>

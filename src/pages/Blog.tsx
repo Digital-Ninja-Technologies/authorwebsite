@@ -10,7 +10,7 @@ export default function Blog() {
     <section className="section">
       <Seo title="Blog" description="High-level posts on third-party risk for senior professionals." />
       <div className="container narrow">
-        <p className="eyebrow">Blog</p><h1 style={{ fontSize: "2.4rem" }}>Articles</h1>
+        <p className="eyebrow">Blog</p><h1 >Articles</h1>
         {loading && <Loading />}{error && <ErrorBox message={error} />}
         {data?.map((p) => (
           <article className="list-item" key={p.id}>
@@ -38,7 +38,7 @@ export function PostPage() {
         jsonLd={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.summary, datePublished: p.published_at, dateModified: p.updated_at, image: p.cover_url }} />
       <div className="narrow">
         <p className="eyebrow">{fmtDate(p.published_at)}</p>
-        <h1 style={{ fontSize: "2.4rem" }}>{p.title}</h1>
+        <h1 >{p.title}</h1>
         {p.subtitle && <p className="muted lead">{p.subtitle}</p>}
       </div>
       {p.cover_url && <img src={p.cover_url} alt="" style={{ borderRadius: 6, margin: "1.5rem 0", maxHeight: 420, width: "100%", objectFit: "cover" }} />}

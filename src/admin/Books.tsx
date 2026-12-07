@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, type Book } from "../api";
-import { ErrorBox, Field, Loading, Confirm } from "../components/ui";
+import { Cover, ErrorBox, Field, Loading, Confirm } from "../components/ui";
 import { money, useAsync } from "../lib";
 import { Badge, Head, UploadButton } from "./shared";
 
@@ -17,7 +17,7 @@ export default function Books() {
         <thead><tr><th>Cover</th><th>Title</th><th>E-copy</th><th>Hard copy</th><th>Status</th><th></th></tr></thead>
         <tbody>{data.map((b) => (
           <tr key={b.id}>
-            <td><img className="cover-thumb" src={b.cover_url} alt="" style={{ width: 44 }} /></td>
+            <td style={{ width: 70 }}><div style={{ width: 48 }}><Cover book={b} alt={false} /></div></td>
             <td><strong>{b.title}</strong><div className="muted">{b.series}</div></td>
             <td>{money(b.ebook_price, b.currency)}</td>
             <td>{b.hardcopy_available ? money(b.hardcopy_price, b.currency) : "—"}</td>

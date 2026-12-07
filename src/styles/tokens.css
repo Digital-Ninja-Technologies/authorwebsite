@@ -1,11 +1,32 @@
-/* Design tokens. Swap the theme with <html data-theme="blue-white"> (set from Settings). */
+/* Design tokens. Default = editorial ink / paper / brass. Alt theme: [data-theme="blue-white"]. */
 :root, [data-theme="dark-gold"] {
-  --bg: #0e0f12; --surface: #17191e; --surface-2: #1f2229; --border: #2c3038;
-  --text: #f1ede3; --muted: #a7a396; --accent: #c9a24b; --accent-ink: #14110a; --danger: #e0685c; --ok: #6fbf8b;
-  --font-display: "Playfair Display", Georgia, serif; --font-body: "Inter", system-ui, sans-serif;
+  --ink: #0B1F22; --ink-2: #123034; --ink-3: #1B4247;
+  --paper: #EFEDE6; --paper-2: #F6F4EE; --paper-3: #E3E0D4;
+  --brass: #B4863F; --brass-lt: #D8B47B; --brass-dp: #8C6528; --teal: #2C6A66;
+  --rule: rgba(11,31,34,.16); --rule-soft: rgba(11,31,34,.09); --rule-dark: rgba(239,237,230,.18);
+  --muted: rgba(11,31,34,.64); --muted-dark: rgba(239,237,230,.68);
+  --danger: #a73a2d; --ok: #2c6a4a;
 }
 [data-theme="blue-white"] {
-  --bg: #ffffff; --surface: #f4f7fb; --surface-2: #e9eef6; --border: #d5dde9;
-  --text: #0f1f38; --muted: #536179; --accent: #1f4fa3; --accent-ink: #ffffff; --danger: #b3382c; --ok: #1f7a4a;
+  --ink: #0F1F38; --ink-2: #172a4a; --ink-3: #1f3a6b;
+  --paper: #F4F7FB; --paper-2: #FFFFFF; --paper-3: #E4EAF3;
+  --brass: #2F63BF; --brass-lt: #8FB0E8; --brass-dp: #1F4FA3; --teal: #2C6A8A;
+  --rule: rgba(15,31,56,.16); --rule-soft: rgba(15,31,56,.09); --rule-dark: rgba(244,247,251,.18);
+  --muted: rgba(15,31,56,.64); --muted-dark: rgba(244,247,251,.68);
 }
-:root { --radius: 6px; --maxw: 1120px; --gap: 1.5rem; }
+:root {
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --gut: clamp(20px, 5vw, 64px); --maxw: 1240px; --ease: cubic-bezier(.22,.61,.36,1);
+  /* aliases used by dashboard + forms */
+  --bg: var(--paper); --surface: var(--paper-2); --surface-2: var(--paper-3); --border: var(--rule);
+  --text: var(--ink); --accent: var(--brass-dp); --accent-ink: #fff; --radius: 2px;
+  --font-display: var(--display); --font-body: var(--body);
+}
+/* dark sections re-point the aliases */
+.dark {
+  --bg: var(--ink); --surface: var(--ink-2); --surface-2: var(--ink-3); --border: var(--rule-dark);
+  --text: var(--paper); --muted: var(--muted-dark); --accent: var(--brass-lt); --accent-ink: var(--ink);
+  background: var(--ink); color: var(--paper);
+}

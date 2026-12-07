@@ -36,7 +36,7 @@ export default function Consulting() {
     <section className="section">
       <Seo title={label} description="Send a consulting enquiry on third-party risk management." />
       <div className="container narrow">
-        <p className="eyebrow">{label}</p><h1 style={{ fontSize: "2.4rem" }}>Let’s talk</h1>
+        <p className="eyebrow">{label}</p><h1 >Let’s talk</h1>
         {done ? (
           <div className="alert ok" role="status">
             <strong>Thank you, your enquiry has been sent.</strong>

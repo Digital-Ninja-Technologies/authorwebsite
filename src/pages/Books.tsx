@@ -13,12 +13,12 @@ export default function Books() {
     <section className="section">
       <Seo title="Books" description="Books on third-party risk management, as e-copies and hard copies." />
       <div className="container">
-        <p className="eyebrow">Books</p><h1 style={{ fontSize: "2.4rem" }}>The shelf</h1>
+        <div className="page-head"><p className="eyebrow">Books</p><h1>The shelf.</h1><p className="lede" style={{ marginTop: "1rem" }}>Every book is available as an e-copy and a hard copy, priced side by side.</p></div>
         {loading && <Loading />}{error && <ErrorBox message={error} />}
         {Object.entries(groups).map(([series, books]) => (
           <div key={series} style={{ marginTop: "2.5rem" }}>
             {multi && series && <h2 style={{ fontSize: "1.3rem" }}>{series}</h2>}
-            <div className="grid">{books!.map((b) => <BookCard key={b.id} book={b} />)}</div>
+            <div className="grid">{books!.map((b, i) => <BookCard key={b.id} book={b} index={i} />)}</div>
           </div>
         ))}
         {!loading && !error && !data?.length && <div className="state">Books are coming soon.</div>}

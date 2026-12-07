@@ -1,25 +1,16 @@
 import type { Book, Endorsement, Enquiry, Episode, Order, Post, SiteSettings } from "./types";
 
-const cover = (title: string, hue: string) =>
-  "data:image/svg+xml;utf8," +
-  encodeURIComponent(
-    `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='560' viewBox='0 0 400 560'>
-      <rect width='400' height='560' fill='${hue}'/>
-      <rect x='24' y='24' width='352' height='512' fill='none' stroke='#c9a24b' stroke-width='2'/>
-      <text x='200' y='250' text-anchor='middle' font-family='Georgia,serif' font-size='30' fill='#f4ead2'>${title}</text>
-      <text x='200' y='500' text-anchor='middle' font-family='Georgia,serif' font-size='16' fill='#c9a24b'>PLACEHOLDER COVER</text>
-    </svg>`
-  );
-
 export const seedSite: SiteSettings = {
-  author_name: "Mr Wale Omolere",
+  author_name: "Wale Omolere",
   tagline: "Trainer and consultant in third-party risk management.",
   author_photo_url: "",
   author_bio:
-    "Placeholder bio. A long-time trainer and consultant in risk management, advising senior professionals on how to govern the risks that sit outside their own walls.",
+    "I work with senior risk, compliance and procurement teams on the risk that comes with handing critical work to someone else: the due diligence that is supposed to catch it, the contracts that are supposed to control it, and the monitoring that is supposed to notice when it changes.\n\nI am a long-time trainer and consultant in risk management. This is placeholder biography text: replace it from Dashboard, Settings.",
   author_experience: [
-    "Third-party risk management (TPRM) training and consulting",
+    "Third-party risk management training and consulting",
     "Risk, compliance and procurement advisory for senior teams",
+    "Supplier assurance and due diligence design",
+    "Operational resilience and concentration risk",
   ],
   social_links: [
     { label: "LinkedIn", url: "https://www.linkedin.com/" },
@@ -40,97 +31,41 @@ export const seedSite: SiteSettings = {
 
 export const seedBooks: Book[] = [
   {
-    id: "b1",
-    slug: "third-party-risk-management-essentials",
-    title: "Third-Party Risk Management Essentials",
-    subtitle: "A practical guide for senior professionals",
-    series: "TPRM Series",
-    cover_url: cover("TPRM Essentials", "#15171c"),
-    description:
-      "A clear, practical introduction to identifying, assessing and governing the risks that come with suppliers, vendors and partners.",
-    contents: ["Why third parties are your risk", "Tiering and due diligence", "Contracts and controls", "Monitoring and exit"],
-    ebook_price: 15,
-    hardcopy_price: 29,
-    currency: "USD",
-    hardcopy_available: true,
-    status: "published",
+    id: "b1", slug: "foundations-the-third-party-risk-lifecycle", title: "Foundations", subtitle: "The third-party risk lifecycle, end to end", series: "TPRM Practitioner Series · Volume I",
+    cover_url: "",
+    description: "Volume I builds the operating model in the order the work actually happens: how to define which third parties matter, tier them on impact rather than spend, design due diligence that produces usable evidence, and turn it all into contractual controls that survive a change of account manager.",
+    contents: ["Scope, inventory and the outsourcing register", "Criticality tiering and risk appetite setting", "Due diligence design and evidence standards", "Contract clauses, SLAs and audit rights", "Onboarding gates and approvals", "Roles, governance and escalation routes"],
+    ebook_price: 15, hardcopy_price: 29, currency: "USD", hardcopy_available: true, status: "published",
   },
   {
-    id: "b2",
-    slug: "vendor-due-diligence-playbook",
-    title: "The Vendor Due Diligence Playbook",
-    subtitle: "Questions that matter before you sign",
-    series: "TPRM Series",
-    cover_url: cover("Due Diligence Playbook", "#1d1a14"),
-    description: "A working playbook of checklists and questions for onboarding vendors with confidence.",
-    contents: ["Scoping the review", "Financial and operational checks", "Security and privacy", "Red flags"],
-    ebook_price: 12,
-    hardcopy_price: 25,
-    currency: "USD",
-    hardcopy_available: true,
-    status: "published",
+    id: "b2", slug: "in-practice-judgement-calls-and-evidence", title: "In Practice", subtitle: "Judgement calls, evidence and escalation", series: "TPRM Practitioner Series · Volume II",
+    cover_url: "",
+    description: "Volume II is the judgement layer. It walks through the reports practitioners are expected to read, such as SOC 2, ISO 27001 certificates, penetration test summaries and financial filings, and shows what they do and do not prove. Industry scenarios follow each technique through to a defensible decision.",
+    contents: ["Reading a SOC 2 Type II without being fooled", "ISO 27001 scope gaps and certificate theatre", "Scenario walkthroughs across regulated sectors", "Monitoring cadence and continuous assurance", "Issue management, remediation and deadlines", "Escalation, risk acceptance and documentation"],
+    ebook_price: 15, hardcopy_price: 29, currency: "USD", hardcopy_available: true, status: "published",
   },
   {
-    id: "b3",
-    slug: "fourth-party-risk",
-    title: "Fourth-Party Risk",
-    subtitle: "Seeing past your suppliers",
-    series: "TPRM Series",
-    cover_url: cover("Fourth-Party Risk", "#14181f"),
-    description: "How to understand and manage concentration risk in your extended supply chain.",
-    contents: ["Mapping dependencies", "Concentration risk", "Resilience testing"],
-    ebook_price: 12,
-    hardcopy_price: 0,
-    currency: "USD",
-    hardcopy_available: false,
-    status: "published",
+    id: "b3", slug: "at-scale-concentration-resilience-regulation", title: "At Scale", subtitle: "Concentration, resilience and regulation", series: "TPRM Practitioner Series · Volume III",
+    cover_url: "",
+    description: "Volume III moves from the single supplier to the portfolio: mapping fourth parties and data flows, quantifying concentration in cloud and outsourced operations, planning exit and substitution, and meeting the outsourcing and operational resilience expectations that supervisors now test against evidence rather than intent.",
+    contents: ["Fourth-party mapping and data-flow analysis", "Concentration risk and substitutability", "Operational resilience and impact tolerances", "Exit plans, termination and transition", "Regulatory outsourcing expectations", "Board reporting and assurance mapping"],
+    ebook_price: 15, hardcopy_price: 29, currency: "USD", hardcopy_available: true, status: "published",
   },
 ];
 
 export const seedEpisodes: Episode[] = [
-  {
-    id: "e1",
-    title: "Chapter 1 review: Why third parties are your risk",
-    description: "A short audio-first review of the opening chapter.",
-    youtube_url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    type: "audio",
-    book_id: "b1",
-    chapter: "Chapter 1",
-    published_at: "2026-11-20",
-  },
-  {
-    id: "e2",
-    title: "Chapter 2 review: Tiering and due diligence",
-    description: "How to decide which vendors deserve the deepest scrutiny.",
-    youtube_url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    type: "audio",
-    book_id: "b1",
-    chapter: "Chapter 2",
-    published_at: "2026-11-27",
-  },
+  { id: "e4", title: "Fourth-party exposure: what your vendors' vendors can cost you", description: "Your register stops at Tier 1. Attackers do not. A case study in mapping sub-processors and data flows.", youtube_url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", type: "video", book_id: "b3", chapter: "Case study", published_at: "2026-11-27" },
+  { id: "e3", title: "Reading a SOC 2 Type II report without being fooled", description: "What an assurance report does and does not prove, and the questions to ask before you rely on it.", youtube_url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", type: "audio", book_id: "b2", chapter: "Assurance", published_at: "2026-11-20" },
+  { id: "e2", title: "Concentration risk in a single-cloud estate", description: "How to quantify dependency and plan for substitution before you need it.", youtube_url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", type: "audio", book_id: "b3", chapter: "Resilience", published_at: "2026-11-13" },
+  { id: "e1", title: "Tiering by impact, not spend", description: "A short audio-first review of the opening chapter of Foundations.", youtube_url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", type: "audio", book_id: "b1", chapter: "Chapter 2", published_at: "2026-11-06" },
 ];
 
 export const seedPosts: Post[] = [
-  {
-    id: "p1",
-    slug: "why-tprm-is-a-board-topic",
-    title: "Why third-party risk is now a board topic",
-    subtitle: "",
-    summary: "Regulators and boards are asking harder questions about suppliers. Here is what changed.",
-    body: "<p>Placeholder article body. Replace in the dashboard.</p><h2>What changed</h2><ul><li>Regulatory attention</li><li>Concentration risk</li></ul>",
-    status: "published",
-    published_at: "2026-11-15",
-    updated_at: "2026-11-15",
-  },
-  {
-    id: "p2",
-    slug: "draft-on-contract-controls",
-    title: "Contract controls that actually help",
-    summary: "A draft post on contract clauses.",
-    body: "<p>Draft body.</p>",
-    status: "draft",
-    updated_at: "2026-11-25",
-  },
+  { id: "p1", slug: "tiering-by-spend-is-how-risk-gets-missed", title: "Tiering by spend is how risk gets missed", summary: "Why criticality should follow impact and data, not contract value, and how to rescore a legacy vendor estate in a fortnight.", body: "<p>Placeholder article body. Replace it from the dashboard.</p><h2>Start with impact</h2><ul><li>What would stop if this supplier failed?</li><li>What data does it touch?</li></ul>", status: "published", published_at: "2026-11-24", updated_at: "2026-11-24" },
+  { id: "p2", slug: "what-supervisors-now-mean-by-evidence", title: "What supervisors now mean by “evidence”", summary: "Outsourcing and resilience rules have moved from policy documents to artefacts. A practical view of what gets tested.", body: "<p>Placeholder article body.</p>", status: "published", published_at: "2026-11-17", updated_at: "2026-11-17" },
+  { id: "p3", slug: "fourth-parties-the-visibility-problem-nobody-owns", title: "Fourth parties: the visibility problem nobody owns", summary: "Mapping sub-processors and data flows without drowning in questionnaires.", body: "<p>Placeholder article body.</p>", status: "published", published_at: "2026-11-10", updated_at: "2026-11-10" },
+  { id: "p4", slug: "risk-acceptance-is-a-decision-not-a-form", title: "Risk acceptance is a decision, not a form", summary: "How to document residual risk so the person accepting it understands what they are signing.", body: "<p>Placeholder article body.</p>", status: "published", published_at: "2026-11-03", updated_at: "2026-11-03" },
+  { id: "p5", slug: "draft-on-contract-controls", title: "Contract controls that actually help", summary: "A draft post on contract clauses.", body: "<p>Draft body.</p>", status: "draft", updated_at: "2026-11-25" },
 ];
 
 export const seedEndorsements: Endorsement[] = [
@@ -140,7 +75,7 @@ export const seedEndorsements: Endorsement[] = [
     reviewer_title: "Chief Risk Officer",
     organisation: "Example Bank",
     quote: "Clear, practical and immediately useful for our procurement and risk teams.",
-    status: "published",
+    status: "draft", // sample only: hidden publicly until the author publishes real endorsements
   },
 ];
 
@@ -149,7 +84,7 @@ export const seedOrders: Order[] = [
     id: "o1001",
     buyer_name: "Ada Obi",
     buyer_email: "ada@example.com",
-    items: [{ book_id: "b1", title: "Third-Party Risk Management Essentials", format: "hardcopy", qty: 1, unit_price: 29 }],
+    items: [{ book_id: "b1", title: "Foundations", format: "hardcopy", qty: 1, unit_price: 29 }],
     total: 29,
     currency: "USD",
     payment_ref: "pi_mock_001",
@@ -162,7 +97,7 @@ export const seedOrders: Order[] = [
     id: "o1002",
     buyer_name: "Tunde Bello",
     buyer_email: "tunde@example.com",
-    items: [{ book_id: "b2", title: "The Vendor Due Diligence Playbook", format: "ebook", qty: 1, unit_price: 12 }],
+    items: [{ book_id: "b2", title: "In Practice", format: "ebook", qty: 1, unit_price: 12 }],
     total: 12,
     currency: "USD",
     payment_ref: "pi_mock_002",

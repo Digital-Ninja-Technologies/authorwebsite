@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api, type Format, type ShippingAddress } from "../api";
-import { ErrorBox, Field, Loading } from "../components/ui";
+import { Cover, ErrorBox, Field, Loading } from "../components/ui";
 import { Seo } from "../components/Seo";
 import { isEmail, money, useAsync } from "../lib";
 import { track } from "../analytics";
@@ -49,7 +49,7 @@ export default function Checkout() {
       <Seo title="Checkout" />
       <div className="container two-col" style={{ gridTemplateColumns: "1.3fr 1fr" }}>
         <form onSubmit={submit} noValidate>
-          <h1 style={{ fontSize: "2rem" }}>Checkout</h1>
+          <h1>Checkout</h1>
           {fail && <ErrorBox message={fail} />}
           <div className="form-grid">
             <Field label="Full name" error={errs.name}>{(p) => <input {...p} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />}</Field>
@@ -76,7 +76,7 @@ export default function Checkout() {
         <aside className="card" aria-label="Order summary" style={{ alignSelf: "start" }}>
           <h3>Order summary</h3>
           <div className="row" style={{ alignItems: "flex-start", flexWrap: "nowrap" }}>
-            <img className="cover-thumb" src={book.cover_url} alt="" />
+            <div style={{ width: 70, flex: "0 0 70px" }}><Cover book={book} alt={false} /></div>
             <div><strong>{book.title}</strong>
               <div className="muted">{hard ? "Hard copy" : "E-copy"}</div></div>
           </div>
