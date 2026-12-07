@@ -3,7 +3,7 @@ import type { Book, Endorsement, Enquiry, Episode, Order, Post, SiteSettings } f
 export const seedSite: SiteSettings = {
   author_name: "Wale Omolere",
   tagline: "Trainer and consultant in third-party risk management.",
-  author_photo_url: "",
+  author_photo_url: import.meta.env.BASE_URL + "author.png",
   author_bio:
     "I work with senior risk, compliance and procurement teams on the risk that comes with handing critical work to someone else: the due diligence that is supposed to catch it, the contracts that are supposed to control it, and the monitoring that is supposed to notice when it changes.\n\nI am a long-time trainer and consultant in risk management. This is placeholder biography text: replace it from Dashboard, Settings.",
   author_experience: [
