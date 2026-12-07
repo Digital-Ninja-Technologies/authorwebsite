@@ -1,0 +1,11 @@
+/* Design tokens. Swap the theme with <html data-theme="blue-white"> (set from Settings). */
+:root, [data-theme="dark-gold"] {
+  --bg: #0e0f12; --surface: #17191e; --surface-2: #1f2229; --border: #2c3038;
+  --text: #f1ede3; --muted: #a7a396; --accent: #c9a24b; --accent-ink: #14110a; --danger: #e0685c; --ok: #6fbf8b;
+  --font-display: "Playfair Display", Georgia, serif; --font-body: "Inter", system-ui, sans-serif;
+}
+[data-theme="blue-white"] {
+  --bg: #ffffff; --surface: #f4f7fb; --surface-2: #e9eef6; --border: #d5dde9;
+  --text: #0f1f38; --muted: #536179; --accent: #1f4fa3; --accent-ink: #ffffff; --danger: #b3382c; --ok: #1f7a4a;
+}
+:root { --radius: 6px; --maxw: 1120px; --gap: 1.5rem; }
