@@ -14,6 +14,8 @@ export interface Book {
   hardcopy_price: number;
   currency: string;
   hardcopy_available: boolean;
+  sample_chapter_title?: string;
+  sample_chapter_html?: string; // free preview chapter (sanitised HTML); empty = no preview
   status: PublishStatus;
 }
 

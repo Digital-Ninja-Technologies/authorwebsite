@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, type Format } from "../api";
 import { Cover, Endorsements, ErrorBox, Loading } from "../components/ui";
 import { Seo } from "../components/Seo";
@@ -45,7 +45,10 @@ export default function Book() {
                 ))}
               </div>
             </fieldset>
-            <button className="btn" onClick={buy}>Buy {format === "ebook" ? "e-copy" : "hard copy"} <span className="arw" aria-hidden="true">→</span></button>
+            <div className="row">
+              <button className="btn" onClick={buy}>Buy {format === "ebook" ? "e-copy" : "hard copy"} <span className="arw" aria-hidden="true">→</span></button>
+              {book.sample_chapter_html && <Link className="btn secondary" to={`/books/${book.slug}/sample`} onClick={() => track("sample_view", { book: book.slug })}>Read a free chapter</Link>}
+            </div>
             {book.contents.length > 0 && (
               <div style={{ marginTop: "2.5rem" }}>
                 <p className="eyebrow">Inside</p>

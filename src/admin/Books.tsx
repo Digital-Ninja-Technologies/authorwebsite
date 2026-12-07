@@ -2,8 +2,9 @@ import { useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, type Book } from "../api";
 import { Cover, ErrorBox, Field, Loading, Confirm } from "../components/ui";
-import { money, useAsync } from "../lib";
+import { money, sanitize, useAsync } from "../lib";
 import { Badge, Head, UploadButton } from "./shared";
+import { RichText } from "./Posts";
 
 export default function Books() {
   const { data, loading, error, setData } = useAsync(() => api.adminBooks());
@@ -49,7 +50,7 @@ export function BookForm() {
     e.preventDefault(); setErr("");
     if (!b.title?.trim()) return setErr("Title is required.");
     setBusy(true);
-    try { await api.saveBook({ ...b, status: status ?? b.status, contents: contentsText.split("\n").map((s) => s.trim()).filter(Boolean) }); nav("/admin/books"); }
+    try { await api.saveBook({ ...b, sample_chapter_html: sanitize(b.sample_chapter_html ?? ""), status: status ?? b.status, contents: contentsText.split("\n").map((s) => s.trim()).filter(Boolean) }); nav("/admin/books"); }
     catch (x) { setErr((x as Error).message); setBusy(false); }
   }
   return (
@@ -67,6 +68,12 @@ export function BookForm() {
       <label className="row" style={{ marginBottom: "1rem" }}><input type="checkbox" checked={!!b.hardcopy_available} onChange={(e) => set("hardcopy_available", e.target.checked)} /> Hard copy available</label>
       <Field label="Description">{(p) => <textarea {...p} value={b.description} onChange={(e) => set("description", e.target.value)} />}</Field>
       <Field label="Contents" hint="One chapter per line.">{(p) => <textarea {...p} value={contentsText} onChange={(e) => { setF({ ...b }); setContents(e.target.value); }} />}</Field>
+      <div className="card" style={{ marginBottom: "1.25rem" }}>
+        <h3>Free sample chapter</h3>
+        <p className="muted" style={{ fontSize: ".9rem", marginBottom: "1rem" }}>Readers can read this on the book page before buying. Leave the body empty to hide the preview.</p>
+        <Field label="Chapter title">{(p) => <input {...p} value={b.sample_chapter_title ?? ""} onChange={(e) => set("sample_chapter_title", e.target.value)} />}</Field>
+        <RichText label="Chapter text" value={b.sample_chapter_html ?? ""} onChange={(h) => set("sample_chapter_html", h)} />
+      </div>
       <div className="field"><label>Cover image</label>
         <div className="row">{b.cover_url && <img className="cover-thumb" src={b.cover_url} alt="Current cover" />}<UploadButton label="Upload cover" accept="image/*" onDone={(u) => set("cover_url", u)} /></div></div>
       <div className="field"><label>E-book PDF</label>

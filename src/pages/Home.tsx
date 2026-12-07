@@ -110,6 +110,7 @@ export default function Home() {
                   {b.contents.length > 0 && <ul className="vol__inside">{b.contents.slice(0, 6).map((c) => <li key={c}>{c}</li>)}</ul>}
                   <div className="vol__foot">
                     <Link className="btn" to={`/books/${b.slug}`}>Buy · from {money(b.ebook_price, b.currency)} <span className="arw" aria-hidden="true">→</span></Link>
+                    {b.sample_chapter_html && <Link className="link-u" to={`/books/${b.slug}/sample`}>Read a free chapter <span aria-hidden="true">→</span></Link>}
                     <span className="tag">E-copy</span>{b.hardcopy_available && <span className="tag">Hard copy</span>}
                   </div>
                 </div>
@@ -125,7 +126,7 @@ export default function Home() {
           <div className="wrap">
             <div className="shead">
               <div><p className="eyebrow">Buy the books</p><h2 id="formats-h">One series,<br />three ways in.</h2></div>
-              <p className="shead__note">Straight to buy: each format is priced on its own, with a plain description of what you receive.</p>
+              <p className="shead__note">Straight to buy: each format is priced on its own, and every book has a free chapter to read first.</p>
             </div>
             <div className="fmt__grid">
               <article className="fmt reveal">

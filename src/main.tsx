@@ -8,6 +8,7 @@ import { SiteContext } from "./components/Layout";
 import Home from "./pages/Home";
 import Books from "./pages/Books";
 import Book from "./pages/Book";
+import Sample from "./pages/Sample";
 import Checkout, { CheckoutCancelled, CheckoutSuccess } from "./pages/Checkout";
 import Author from "./pages/Author";
 import Podcast, { Episode } from "./pages/Podcast";
@@ -36,6 +37,7 @@ createRoot(document.getElementById("root")!).render(
           <Route index element={<Home />} />
           <Route path="books" element={<Books />} />
           <Route path="books/:slug" element={<Book />} />
+          <Route path="books/:slug/sample" element={<Sample />} />
           <Route path="checkout/success" element={<CheckoutSuccess />} />
           <Route path="checkout/cancelled" element={<CheckoutCancelled />} />
           <Route path="checkout/:slug" element={<Checkout />} />

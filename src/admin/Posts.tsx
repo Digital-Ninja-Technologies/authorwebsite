@@ -29,13 +29,13 @@ export default function Posts() {
   );
 }
 
-function RichText({ value, onChange }: { value: string; onChange: (html: string) => void }) {
+export function RichText({ value, onChange, label = "Body" }: { value: string; onChange: (html: string) => void; label?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => { if (ref.current) ref.current.innerHTML = sanitize(value); /* initial only */ }, []); // eslint-disable-line
   const cmd = (c: string, v?: string) => { ref.current?.focus(); document.execCommand(c, false, v); onChange(ref.current!.innerHTML); };
   const link = () => { const u = prompt("Link URL (https://…)"); if (u && /^https?:\/\//.test(u)) cmd("createLink", u); };
   return (
-    <div className="field"><label id="body-l">Body</label>
+    <div className="field"><label id="body-l">{label}</label>
       <div className="editor-toolbar" role="toolbar" aria-label="Formatting">
         {[["Heading", () => cmd("formatBlock", "h2")], ["Subheading", () => cmd("formatBlock", "h3")], ["Paragraph", () => cmd("formatBlock", "p")], ["Bold", () => cmd("bold")], ["Italic", () => cmd("italic")],
           ["Bullets", () => cmd("insertUnorderedList")], ["Numbered", () => cmd("insertOrderedList")], ["Quote", () => cmd("formatBlock", "blockquote")], ["Link", link]].map(([l, fn]) => (

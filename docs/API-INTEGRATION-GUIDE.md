@@ -44,7 +44,8 @@ CSV export is generated in the browser from the list responses, so no extra endp
 
 ## Data shapes
 ```
-Book        id, slug, title, subtitle, series, cover_url, description, contents[], ebook_price, hardcopy_price, currency, hardcopy_available, status
+Book        id, slug, title, subtitle, series, cover_url, description, contents[], ebook_price, hardcopy_price, currency, hardcopy_available,
+            sample_chapter_title?, sample_chapter_html? (free preview chapter, HTML; omit/empty to hide the preview), status
 Order       id, buyer_name, buyer_email, items[{book_id,title?,format,qty,unit_price}], total, currency, payment_ref, status(paid|pending|failed|cancelled),
             shipping_address?{name,line1,line2?,city,postcode,country,phone?}, fulfilment_status(to_ship|shipped|delivered|n/a), tracking_note?, download_url?, created_at
 Enquiry     id, name, email, organisation, role, topic, message, status(new|handled), created_at
@@ -52,7 +53,7 @@ Episode     id, title, description, youtube_url, type(audio|video), book_id?, ch
 Post        id, slug, title, subtitle?, summary, body(HTML), cover_url?, status(draft|published|unpublished), seo_title?, seo_description?, published_at?, updated_at
 Endorsement id, reviewer_name, reviewer_title, organisation, quote, book_id?, status(draft|published)
 ```
-Post `body` is HTML limited to: `p h2 h3 h4 ul ol li a strong em blockquote br img figure figcaption`. The frontend sanitises on save and on render; please also sanitise server-side.
+Post `body` and Book `sample_chapter_html` are HTML limited to: `p h2 h3 h4 ul ol li a strong em blockquote br img figure figcaption`. The frontend sanitises on save and on render; please also sanitise server-side.
 
 ## Payments (PRD §8.4)
 The frontend never handles card data. `POST /checkout` creates the Stripe Checkout session and returns its URL. **Create the order and trigger e-book delivery from a verified Stripe webhook** (`checkout.session.completed`), idempotently — never from the browser redirect. The success screen only reads the order via `GET /orders/by-session/:id`; it may briefly return 404 until the webhook lands, and the UI shows a "confirming" message in that case.

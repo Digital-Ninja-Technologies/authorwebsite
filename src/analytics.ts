@@ -16,7 +16,7 @@ export function initAnalytics() {
 export function trackPage(path: string) { window.gtag?.("event", "page_view", { page_path: path }); }
 
 export type TrackedEvent =
-  | "enquiry_submitted" | "begin_checkout" | "purchase" | "podcast_play" | "consulting_cta_click";
+  | "enquiry_submitted" | "begin_checkout" | "purchase" | "podcast_play" | "consulting_cta_click" | "sample_view";
 
 export function track(event: TrackedEvent, params: Record<string, unknown> = {}) {
   window.gtag?.("event", event, params);

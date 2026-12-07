@@ -29,27 +29,45 @@ export const seedSite: SiteSettings = {
   theme: "dark-gold",
 };
 
+const SAMPLE = `<p><em>Sample chapter. This is placeholder text: upload the real opening chapter from Dashboard, Books.</em></p>
+<h2>Why this chapter matters</h2>
+<p>Most organisations discover the limits of their third-party risk process only when a supplier fails. The purpose of this opening chapter is to make those limits visible early, while there is still time to change the process rather than explain it.</p>
+<p>We start with a simple question: if this supplier stopped tomorrow, what would stop with it? The honest answer is rarely in the contract, and almost never in the procurement system.</p>
+<h3>Three things to take from this chapter</h3>
+<ul><li>Risk follows impact and data, not contract value.</li><li>Evidence is only useful if someone can defend the decision it supports.</li><li>The register is a decision tool, not an inventory.</li></ul>
+<blockquote>A policy tells you what should happen. A defensible decision tells you what did.</blockquote>
+<p>In the pages that follow, we work through a short scenario in four steps: scoping, tiering, evidence and escalation. By the end you will have a one-page method you can apply to your next supplier review.</p>`;
+
 export const seedBooks: Book[] = [
   {
     id: "b1", slug: "foundations-the-third-party-risk-lifecycle", title: "Foundations", subtitle: "The third-party risk lifecycle, end to end", series: "TPRM Practitioner Series · Volume I",
     cover_url: "",
     description: "Volume I builds the operating model in the order the work actually happens: how to define which third parties matter, tier them on impact rather than spend, design due diligence that produces usable evidence, and turn it all into contractual controls that survive a change of account manager.",
     contents: ["Scope, inventory and the outsourcing register", "Criticality tiering and risk appetite setting", "Due diligence design and evidence standards", "Contract clauses, SLAs and audit rights", "Onboarding gates and approvals", "Roles, governance and escalation routes"],
-    ebook_price: 15, hardcopy_price: 29, currency: "USD", hardcopy_available: true, status: "published",
+    ebook_price: 15, hardcopy_price: 29, currency: "USD", hardcopy_available: true,
+    sample_chapter_title: "Chapter 1: Why third parties are your risk",
+    sample_chapter_html: SAMPLE,
+    status: "published",
   },
   {
     id: "b2", slug: "in-practice-judgement-calls-and-evidence", title: "In Practice", subtitle: "Judgement calls, evidence and escalation", series: "TPRM Practitioner Series · Volume II",
     cover_url: "",
     description: "Volume II is the judgement layer. It walks through the reports practitioners are expected to read, such as SOC 2, ISO 27001 certificates, penetration test summaries and financial filings, and shows what they do and do not prove. Industry scenarios follow each technique through to a defensible decision.",
     contents: ["Reading a SOC 2 Type II without being fooled", "ISO 27001 scope gaps and certificate theatre", "Scenario walkthroughs across regulated sectors", "Monitoring cadence and continuous assurance", "Issue management, remediation and deadlines", "Escalation, risk acceptance and documentation"],
-    ebook_price: 15, hardcopy_price: 29, currency: "USD", hardcopy_available: true, status: "published",
+    ebook_price: 15, hardcopy_price: 29, currency: "USD", hardcopy_available: true,
+    sample_chapter_title: "Chapter 1: Reading the evidence",
+    sample_chapter_html: SAMPLE,
+    status: "published",
   },
   {
     id: "b3", slug: "at-scale-concentration-resilience-regulation", title: "At Scale", subtitle: "Concentration, resilience and regulation", series: "TPRM Practitioner Series · Volume III",
     cover_url: "",
     description: "Volume III moves from the single supplier to the portfolio: mapping fourth parties and data flows, quantifying concentration in cloud and outsourced operations, planning exit and substitution, and meeting the outsourcing and operational resilience expectations that supervisors now test against evidence rather than intent.",
     contents: ["Fourth-party mapping and data-flow analysis", "Concentration risk and substitutability", "Operational resilience and impact tolerances", "Exit plans, termination and transition", "Regulatory outsourcing expectations", "Board reporting and assurance mapping"],
-    ebook_price: 15, hardcopy_price: 29, currency: "USD", hardcopy_available: true, status: "published",
+    ebook_price: 15, hardcopy_price: 29, currency: "USD", hardcopy_available: true,
+    sample_chapter_title: "Chapter 1: From supplier to portfolio",
+    sample_chapter_html: SAMPLE,
+    status: "published",
   },
 ];
 
