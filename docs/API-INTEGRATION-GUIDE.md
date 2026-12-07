@@ -50,7 +50,7 @@ Book        id, slug, title, subtitle, series, cover_url, description, contents[
 Order       id, buyer_name, buyer_email, items[{book_id,title?,format,qty,unit_price}], total, currency, payment_ref, status(paid|pending|failed|cancelled),
             shipping_address?{name,line1,line2?,city,postcode,country,phone?}, fulfilment_status(to_ship|shipped|delivered|n/a), tracking_note?, download_url?, created_at
 Enquiry     id, name, email, organisation, role, topic, message, status(new|handled), created_at
-Episode     id, title, description, youtube_url, type(audio|video), book_id?, chapter?, published_at
+Episode     id, title, description, youtube_url, audio_url? (direct audio file for audio episodes), duration?, type(audio|video), book_id?, chapter?, published_at
 Post        id, slug, title, subtitle?, summary, category, author?, featured?, views? (optional, for "Most popular"), body(HTML), cover_url?, status(draft|published|unpublished), seo_title?, seo_description?, published_at?, updated_at
 Endorsement id, reviewer_name, reviewer_title, organisation, quote, book_id?, status(draft|published)
 ```
