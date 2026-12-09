@@ -40,9 +40,9 @@ const SAMPLE = `<p><em>Sample chapter. This is placeholder text: upload the real
 
 export const seedBooks: Book[] = [
   {
-    id: "b1", slug: "foundations-the-third-party-risk-lifecycle", title: "Foundations", subtitle: "The third-party risk lifecycle, end to end", series: "TPRM Practitioner Series · Volume I",
+    id: "b1", slug: "foundations-the-third-party-risk-lifecycle", title: "Foundations", subtitle: "The third-party risk lifecycle, end to end", series: "Third-Party Risk · Book 1",
     cover_url: "",
-    description: "Volume I builds the operating model in the order the work actually happens: how to define which third parties matter, tier them on impact rather than spend, design due diligence that produces usable evidence, and turn it all into contractual controls that survive a change of account manager.",
+    description: "Foundations builds the operating model in the order the work actually happens: how to define which third parties matter, tier them on impact rather than spend, design due diligence that produces usable evidence, and turn it all into contractual controls that survive a change of account manager.",
     contents: ["Scope, inventory and the outsourcing register", "Criticality tiering and risk appetite setting", "Due diligence design and evidence standards", "Contract clauses, SLAs and audit rights", "Onboarding gates and approvals", "Roles, governance and escalation routes"],
     ebook_price: 15, hardcopy_price: 29, currency: "USD", hardcopy_available: true,
     sample_chapter_title: "Chapter 1: Why third parties are your risk",
@@ -50,9 +50,9 @@ export const seedBooks: Book[] = [
     status: "published",
   },
   {
-    id: "b2", slug: "in-practice-judgement-calls-and-evidence", title: "In Practice", subtitle: "Judgement calls, evidence and escalation", series: "TPRM Practitioner Series · Volume II",
+    id: "b2", slug: "in-practice-judgement-calls-and-evidence", title: "In Practice", subtitle: "Judgement calls, evidence and escalation", series: "Third-Party Risk · Book 2",
     cover_url: "",
-    description: "Volume II is the judgement layer. It walks through the reports practitioners are expected to read, such as SOC 2, ISO 27001 certificates, penetration test summaries and financial filings, and shows what they do and do not prove. Industry scenarios follow each technique through to a defensible decision.",
+    description: "In Practice is the judgement layer. It walks through the reports practitioners are expected to read, such as SOC 2, ISO 27001 certificates, penetration test summaries and financial filings, and shows what they do and do not prove. Industry scenarios follow each technique through to a defensible decision.",
     contents: ["Reading a SOC 2 Type II without being fooled", "ISO 27001 scope gaps and certificate theatre", "Scenario walkthroughs across regulated sectors", "Monitoring cadence and continuous assurance", "Issue management, remediation and deadlines", "Escalation, risk acceptance and documentation"],
     ebook_price: 15, hardcopy_price: 29, currency: "USD", hardcopy_available: true,
     sample_chapter_title: "Chapter 1: Reading the evidence",
@@ -60,9 +60,9 @@ export const seedBooks: Book[] = [
     status: "published",
   },
   {
-    id: "b3", slug: "at-scale-concentration-resilience-regulation", title: "At Scale", subtitle: "Concentration, resilience and regulation", series: "TPRM Practitioner Series · Volume III",
+    id: "b3", slug: "at-scale-concentration-resilience-regulation", title: "At Scale", subtitle: "Concentration, resilience and regulation", series: "Third-Party Risk · Book 3",
     cover_url: "",
-    description: "Volume III moves from the single supplier to the portfolio: mapping fourth parties and data flows, quantifying concentration in cloud and outsourced operations, planning exit and substitution, and meeting the outsourcing and operational resilience expectations that supervisors now test against evidence rather than intent.",
+    description: "At Scale moves from the single supplier to the portfolio: mapping fourth parties and data flows, quantifying concentration in cloud and outsourced operations, planning exit and substitution, and meeting the outsourcing and operational resilience expectations that supervisors now test against evidence rather than intent.",
     contents: ["Fourth-party mapping and data-flow analysis", "Concentration risk and substitutability", "Operational resilience and impact tolerances", "Exit plans, termination and transition", "Regulatory outsourcing expectations", "Board reporting and assurance mapping"],
     ebook_price: 15, hardcopy_price: 29, currency: "USD", hardcopy_available: true,
     sample_chapter_title: "Chapter 1: From supplier to portfolio",
