@@ -6,7 +6,6 @@ import { track, trackPage } from "../analytics";
 export function Brand({ footer }: { footer?: boolean }) {
   return (
     <Link to="/" className="brand" aria-label="TPRM, home">
-      <span className="brand__mark" aria-hidden="true" />
       <span className="brand__txt"><span className="brand__name">TPRM</span><span className="brand__sub">Third-party risk</span></span>
     </Link>
   );
