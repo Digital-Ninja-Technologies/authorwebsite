@@ -2,18 +2,40 @@ import type { Api, Transaction, Book, Endorsement, Episode, Order, Post, Publish
 import { seedBooks, seedEndorsements, seedEnquiries, seedEpisodes, seedOrders, seedPosts, seedSite } from "./mockData";
 
 // Mock layer: persists to localStorage so dashboard edits show on the public site.
-const KEY = "author-mock-db-v9";
+// Stable key: site updates must never wipe what the admin has added. SEED_VERSION only
+// refreshes the bundled sample records (matched by id); records the admin created are kept.
+const KEY = "author-mock-db";
+const SEED_VERSION = 10;
+const OLD_KEYS = ["author-mock-db-v9", "author-mock-db-v8", "author-mock-db-v7", "author-mock-db-v6", "author-mock-db-v5"];
 interface DB {
   books: Book[]; episodes: Episode[]; posts: Post[]; endorsements: Endorsement[];
-  orders: Order[]; enquiries: typeof seedEnquiries; site: SiteSettings;
+  orders: Order[]; enquiries: typeof seedEnquiries; site: SiteSettings; _v?: number;
 }
 const fresh = (): DB =>
-  structuredClone({ books: seedBooks, episodes: seedEpisodes, posts: seedPosts, endorsements: seedEndorsements, orders: seedOrders, enquiries: seedEnquiries, site: seedSite });
+  structuredClone({ books: seedBooks, episodes: seedEpisodes, posts: seedPosts, endorsements: seedEndorsements, orders: seedOrders, enquiries: seedEnquiries, site: seedSite, _v: SEED_VERSION });
+function mergeSeed<T extends { id: string }>(stored: T[] | undefined, seed: T[]): T[] {
+  const ids = new Set(seed.map((x) => x.id));
+  return [...structuredClone(seed), ...(stored ?? []).filter((x) => !ids.has(x.id))];
+}
 function load(): DB {
-  try { const raw = localStorage.getItem(KEY); if (raw) return JSON.parse(raw); } catch { /* ignore */ }
+  try {
+    const raw = localStorage.getItem(KEY) ?? OLD_KEYS.map((k) => localStorage.getItem(k)).find(Boolean);
+    if (raw) {
+      const d = JSON.parse(raw) as DB;
+      if (d._v === SEED_VERSION) return d;
+      const f = fresh();
+      return {
+        ...f,
+        books: mergeSeed(d.books, f.books), episodes: mergeSeed(d.episodes, f.episodes), posts: mergeSeed(d.posts, f.posts),
+        endorsements: mergeSeed(d.endorsements, f.endorsements), orders: d.orders ?? f.orders, enquiries: d.enquiries ?? f.enquiries,
+        site: { ...f.site, ...(d.site ?? {}) },
+      };
+    }
+  } catch { /* ignore */ }
   return fresh();
 }
 let db = load();
+try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { /* quota */ }
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { /* quota */ } };
 const wait = <T,>(v: T, ms = 150) => new Promise<T>((r) => setTimeout(() => r(structuredClone(v)), ms));
 const fail = (msg: string, ms = 150) => new Promise<never>((_, rej) => setTimeout(() => rej(new Error(msg)), ms));
