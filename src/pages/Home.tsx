@@ -85,7 +85,7 @@ export default function Home() {
         <section className="section" id="series" aria-labelledby="series-h">
           <div className="wrap">
             <div className="shead">
-              <div><p className="eyebrow">Third-party risk knowledge</p><h2 id="series-h">{books.length === 3 ? "Three books," : "The books,"}<br />one subject.</h2></div>
+              <div><p className="eyebrow">Third-party risk knowledge</p><h2 id="series-h">Every book,<br />one subject.</h2></div>
               <p className="mono shead__meta"><span>E-copy · Hard copy</span></p>
             </div>
             {books.map((b, i) => (

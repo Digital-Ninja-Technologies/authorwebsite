@@ -60,7 +60,7 @@ export function BookForm() {
       <div className="form-grid">
         <Field label="Title">{(p) => <input {...p} value={b.title} onChange={(e) => set("title", e.target.value)} />}</Field>
         <Field label="Subtitle">{(p) => <input {...p} value={b.subtitle} onChange={(e) => set("subtitle", e.target.value)} />}</Field>
-        <Field label="Series">{(p) => <input {...p} value={b.series} onChange={(e) => set("series", e.target.value)} />}</Field>
+        <Field label="Subject / label" hint="Small label shown on the book, e.g. “Third-Party Risk · Book 4”.">{(p) => <input {...p} value={b.series} onChange={(e) => set("series", e.target.value)} />}</Field>
         <Field label="Currency">{(p) => <input {...p} value={b.currency} onChange={(e) => set("currency", e.target.value.toUpperCase())} maxLength={3} />}</Field>
         <Field label="E-copy price">{(p) => <input {...p} type="number" min={0} step="0.01" value={b.ebook_price} onChange={(e) => set("ebook_price", +e.target.value)} />}</Field>
         <Field label="Hard-copy price">{(p) => <input {...p} type="number" min={0} step="0.01" value={b.hardcopy_price} onChange={(e) => set("hardcopy_price", +e.target.value)} />}</Field>

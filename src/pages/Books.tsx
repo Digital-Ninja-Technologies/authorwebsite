@@ -69,8 +69,8 @@ export default function Books() {
             <input type="search" placeholder="Search books" value={q} onChange={(e) => reset(setQ)(e.target.value)} />
           </label>
           {seriesList.length > 1 && (
-            <label className="shop-sel"><span className="sr-only">Series</span>
-              <select value={series} onChange={(e) => reset(setSeries)(e.target.value)}><option value="">All series</option>{seriesList.map((s) => <option key={s}>{s}</option>)}</select></label>
+            <label className="shop-sel"><span className="sr-only">Subject</span>
+              <select value={series} onChange={(e) => reset(setSeries)(e.target.value)}><option value="">All subjects</option>{seriesList.map((s) => <option key={s}>{s}</option>)}</select></label>
           )}
           <label className="shop-sel"><span className="sr-only">Format</span>
             <select value={format} onChange={(e) => reset(setFormat)(e.target.value)}><option value="">All formats</option><option value="hardcopy">Hard copy available</option></select></label>
