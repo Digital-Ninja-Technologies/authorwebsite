@@ -31,9 +31,6 @@ export default function Home() {
   const [books, endorsements, episodes, posts] = data ?? [[], [], [], []];
   const consulting = site?.consulting_label ?? "Consulting";
   const name = site?.author_name ?? "";
-  const minEbook = books.length ? Math.min(...books.map((b) => b.ebook_price)) : 0;
-  const hardBooks = books.filter((b) => b.hardcopy_available);
-  const setPrice = hardBooks.reduce((s, b) => s + b.hardcopy_price, 0);
   const cur = books[0]?.currency ?? "USD";
   const cta = (from: string) => () => track("consulting_cta_click", { from });
 
@@ -107,44 +104,6 @@ export default function Home() {
                 </div>
               </article>
             ))}
-          </div>
-        </section>
-      )}
-
-      {/* FORMATS */}
-      {books.length > 0 && (
-        <section className="section" id="formats" aria-labelledby="formats-h">
-          <div className="wrap">
-            <div className="shead">
-              <div><p className="eyebrow">Buy the books</p><h2 id="formats-h">One series,<br />three ways in.</h2></div>
-              <p className="shead__note">Straight to buy: each format is priced on its own, and every book has a free chapter to read first.</p>
-            </div>
-            <div className="fmt__grid">
-              <article className="fmt reveal">
-                <div className="fmt__head"><p className="mono">E-copy</p></div>
-                <h3>Single volume</h3>
-                <p className="fmt__desc">Pick the volume you need now and read it straight away.</p>
-                <p className="fmt__price">{money(minEbook, cur)} <small>per volume</small></p>
-                <ul><li>PDF download</li><li>Delivered by email and on your order screen</li><li>Start reading in minutes</li></ul>
-                <Link className="btn secondary wide" to="/books">Buy the e-copy</Link>
-              </article>
-              <article className="fmt fmt--feature reveal">
-                <div className="fmt__head"><p className="mono">Hard copy</p><span className="fmt__badge">In print</span></div>
-                <h3>Printed volumes</h3>
-                <p className="fmt__desc">The books in print, posted to your address.</p>
-                <p className="fmt__price">{hardBooks.length ? money(Math.min(...hardBooks.map((b) => b.hardcopy_price)), cur) : "Soon"} <small>per volume</small></p>
-                <ul><li>Printed and bound</li><li>Posted to your address</li>{hardBooks.length > 1 && <li>Full set: {money(setPrice, cur)}</li>}</ul>
-                <Link className="btn wide" to="/books">Order a hard copy <span className="arw" aria-hidden="true">→</span></Link>
-              </article>
-              <article className="fmt reveal">
-                <div className="fmt__head"><p className="mono">Teams</p></div>
-                <h3>Team &amp; training</h3>
-                <p className="fmt__desc">For risk, procurement and security functions running onboarding, upskilling or assurance programmes.</p>
-                <p className="fmt__price">Talk to me</p>
-                <ul><li>Bulk copies</li><li>Workshop or half-day briefing</li><li>Custom scenario material</li></ul>
-                <Link className="btn secondary wide" to="/consulting" onClick={cta("home_formats")}>Enquire</Link>
-              </article>
-            </div>
           </div>
         </section>
       )}
