@@ -45,7 +45,7 @@ CSV export is generated in the browser from the list responses, so no extra endp
 
 ## Data shapes
 ```
-Book        id, slug, title, subtitle, series, cover_url, description, contents[], ebook_price, hardcopy_price, currency, hardcopy_available,
+Book        id, slug, title, subtitle, series, cover_url, description, contents[], ebook_price, hardcopy_price, currency, hardcopy_available, featured? (bool; max 3 true at once, enforced in the admin UI and should be enforced by the API),
             sample_chapter_title?, sample_chapter_html? (free preview chapter, HTML; omit/empty to hide the preview), status
 Order       id, buyer_name, buyer_email, items[{book_id,title?,format,qty,unit_price}], total, currency, payment_ref, status(paid|pending|failed|cancelled),
             shipping_address?{name,line1,line2?,city,postcode,country,phone?}, fulfilment_status(to_ship|shipped|delivered|n/a), tracking_note?, download_url?, created_at

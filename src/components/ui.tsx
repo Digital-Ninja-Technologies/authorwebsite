@@ -104,6 +104,17 @@ export function Endorsements({ items, bookId }: { items: Endorsement[]; bookId?:
   );
 }
 
+export function Notice({ title, body, onClose }: { title: string; body: string; onClose: () => void }) {
+  return (
+    <div className="dialog-backdrop" role="alertdialog" aria-modal="true" aria-label={title}>
+      <div className="dialog stack">
+        <h3>{title}</h3><p className="muted">{body}</p>
+        <div className="row"><button className="btn" onClick={onClose} autoFocus>Got it</button></div>
+      </div>
+    </div>
+  );
+}
+
 export function Confirm({ title, body, confirmLabel = "Delete", onConfirm, onCancel }: {
   title: string; body: string; confirmLabel?: string; onConfirm: () => void; onCancel: () => void;
 }) {

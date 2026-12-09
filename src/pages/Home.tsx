@@ -2,7 +2,7 @@ import { Link, useOutletContext } from "react-router-dom";
 import { api, type SiteSettings } from "../api";
 import { Bookcase, Endorsements, Cover } from "../components/ui";
 import { Seo } from "../components/Seo";
-import { fmtDate, money, useAsync } from "../lib";
+import { FEATURED_LIMIT, fmtDate, money, useAsync } from "../lib";
 import { PostCard } from "../components/blog";
 import { track } from "../analytics";
 
@@ -29,6 +29,7 @@ export default function Home() {
   const { site } = useOutletContext<{ site: SiteSettings | null }>();
   const { data } = useAsync(() => Promise.all([api.getBooks(), api.getEndorsements(), api.getEpisodes(), api.getPosts()]));
   const [books, endorsements, episodes, posts] = data ?? [[], [], [], []];
+  const featured = books.filter((b) => b.featured).slice(0, FEATURED_LIMIT);
   const consulting = site?.consulting_label ?? "Consulting";
   const name = site?.author_name ?? "";
   const cur = books[0]?.currency ?? "USD";
@@ -81,14 +82,14 @@ export default function Home() {
       </section>
 
       {/* SERIES */}
-      {books.length > 0 && (
+      {featured.length > 0 && (
         <section className="section" id="series" aria-labelledby="series-h">
           <div className="wrap">
             <div className="shead">
               <div><p className="eyebrow">Third-party risk knowledge</p><h2 id="series-h">Every book,<br />one subject.</h2></div>
               <p className="mono shead__meta"><span>E-copy · Hard copy</span></p>
             </div>
-            {books.map((b, i) => (
+            {featured.map((b, i) => (
               <article className="vol reveal" key={b.id}>
                 <Link to={`/books/${b.slug}`} className="cover-wrap"><Cover book={b} index={i} /></Link>
                 <div className="vol__body">
@@ -104,6 +105,7 @@ export default function Home() {
                 </div>
               </article>
             ))}
+            <div className="vol__cta"><Link className="btn" to="/books">View all books <span className="arw" aria-hidden="true">→</span></Link></div>
           </div>
         </section>
       )}

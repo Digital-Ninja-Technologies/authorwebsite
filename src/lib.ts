@@ -56,3 +56,6 @@ export function spotifyEmbed(url: string): string | null {
   const m = url.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(episode|show|track|playlist)\/([A-Za-z0-9]+)/);
   return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}` : null;
 }
+
+/** Max books the admin can feature on the home page. */
+export const FEATURED_LIMIT = 3;

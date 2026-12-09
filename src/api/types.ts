@@ -14,6 +14,7 @@ export interface Book {
   hardcopy_price: number;
   currency: string;
   hardcopy_available: boolean;
+  featured?: boolean; // shown in the home-page "Every book, one subject" section (max FEATURED_LIMIT)
   sample_chapter_title?: string;
   sample_chapter_html?: string; // free preview chapter (sanitised HTML); empty = no preview
   status: PublishStatus;
