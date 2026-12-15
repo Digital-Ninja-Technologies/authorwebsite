@@ -37,6 +37,7 @@ The frontend only talks to the API through `src/api/liveApi.ts`. Set `VITE_API_M
 | POST / PUT / DELETE | `/episodes`, `/episodes/:id` | |
 | POST / PUT / DELETE | `/posts`, `/posts/:id` | `GET /posts/:id?include=all` for editing |
 | PATCH | `/posts/:id/status` | `{ status: "draft"\|"published"\|"unpublished" }`; set `published_at` on first publish |
+| GET / POST / DELETE | `/categories`, `/categories/:name` | Blog categories (admin). `GET` → `string[]`; `POST {name}` → updated `string[]` (409 if it exists); `DELETE` → updated `string[]` (409 if posts still use it). Post `category` must be one of these. |
 | POST / PUT / DELETE | `/endorsements`, `/endorsements/:id` | |
 | PUT | `/settings` | full `SiteSettings` |
 | POST | `/uploads` | `multipart/form-data` field `file` → `{ url }` (covers, e-book PDFs, post images, photo) |

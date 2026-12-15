@@ -9,10 +9,12 @@ const SEED_VERSION = 10;
 const OLD_KEYS = ["author-mock-db-v9", "author-mock-db-v8", "author-mock-db-v7", "author-mock-db-v6", "author-mock-db-v5"];
 interface DB {
   books: Book[]; episodes: Episode[]; posts: Post[]; endorsements: Endorsement[];
-  orders: Order[]; enquiries: typeof seedEnquiries; site: SiteSettings; _v?: number;
+  orders: Order[]; enquiries: typeof seedEnquiries; site: SiteSettings; categories: string[]; _v?: number;
 }
+const DEFAULT_CATS = ["TPRM", "Regulation", "Cybersecurity", "GRC", "Resilience"];
+const catsFrom = (posts: Post[], extra: string[] = []) => [...new Set([...DEFAULT_CATS, ...extra, ...posts.map((p) => p.category).filter(Boolean) as string[]])];
 const fresh = (): DB =>
-  structuredClone({ books: seedBooks, episodes: seedEpisodes, posts: seedPosts, endorsements: seedEndorsements, orders: seedOrders, enquiries: seedEnquiries, site: seedSite, _v: SEED_VERSION });
+  structuredClone({ books: seedBooks, episodes: seedEpisodes, posts: seedPosts, endorsements: seedEndorsements, orders: seedOrders, enquiries: seedEnquiries, site: seedSite, categories: catsFrom(seedPosts), _v: SEED_VERSION });
 function mergeSeed<T extends { id: string }>(stored: T[] | undefined, seed: T[]): T[] {
   const ids = new Set(seed.map((x) => x.id));
   return [...structuredClone(seed), ...(stored ?? []).filter((x) => !ids.has(x.id))];
@@ -22,13 +24,14 @@ function load(): DB {
     const raw = localStorage.getItem(KEY) ?? OLD_KEYS.map((k) => localStorage.getItem(k)).find(Boolean);
     if (raw) {
       const d = JSON.parse(raw) as DB;
+      d.categories ??= catsFrom(d.posts ?? []);
       if (d._v === SEED_VERSION) return d;
       const f = fresh();
       return {
         ...f,
         books: mergeSeed(d.books, f.books), episodes: mergeSeed(d.episodes, f.episodes), posts: mergeSeed(d.posts, f.posts),
         endorsements: mergeSeed(d.endorsements, f.endorsements), orders: d.orders ?? f.orders, enquiries: d.enquiries ?? f.enquiries,
-        site: { ...f.site, ...(d.site ?? {}) },
+        site: { ...f.site, ...(d.site ?? {}) }, categories: catsFrom([...f.posts, ...(d.posts ?? [])], d.categories),
       };
     }
   } catch { /* ignore */ }
@@ -142,6 +145,16 @@ export const mockApi: Api = {
     persist(); return wait(saved);
   },
   async deleteEpisode(id) { db.episodes = db.episodes.filter((e) => e.id !== id); persist(); },
+  async adminCategories() { return needAuth() ?? wait([...new Set([...db.categories, ...db.posts.map((p) => p.category).filter(Boolean) as string[]])].sort((a, b) => a.localeCompare(b))); },
+  async addCategory(name) {
+    const n = name.trim(); if (!n) return fail("Enter a category name.");
+    if (db.categories.some((c) => c.toLowerCase() === n.toLowerCase())) return fail("That category already exists.");
+    db.categories.push(n); persist(); return wait([...db.categories].sort((a, b) => a.localeCompare(b)));
+  },
+  async deleteCategory(name) {
+    if (db.posts.some((p) => p.category === name)) return fail("This category is used by posts. Move those posts first.");
+    db.categories = db.categories.filter((c) => c !== name); persist(); return wait([...db.categories].sort((a, b) => a.localeCompare(b)));
+  },
   async adminPosts() { return needAuth() ?? wait(db.posts); },
   async adminPost(id) {
     const p = db.posts.find((x) => x.id === id);

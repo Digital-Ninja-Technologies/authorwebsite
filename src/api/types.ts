@@ -182,6 +182,9 @@ export interface Api {
   adminEpisodes(): Promise<Episode[]>;
   saveEpisode(e: Partial<Episode>): Promise<Episode>;
   deleteEpisode(id: string): Promise<void>;
+  adminCategories(): Promise<string[]>;
+  addCategory(name: string): Promise<string[]>;
+  deleteCategory(name: string): Promise<string[]>;
   adminPosts(): Promise<Post[]>;
   adminPost(id: string): Promise<Post>;
   savePost(p: Partial<Post>): Promise<Post>;
