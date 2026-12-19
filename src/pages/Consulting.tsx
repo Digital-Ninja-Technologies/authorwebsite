@@ -2,7 +2,6 @@ import { useState, type FormEvent } from "react";
 import { useOutletContext } from "react-router-dom";
 import { api, type SiteSettings } from "../api";
 import { ErrorBox, Field } from "../components/ui";
-import { Arrow } from "../site/ui";
 import { Seo } from "../components/Seo";
 import { isEmail } from "../lib";
 import { track } from "../analytics";
@@ -34,40 +33,32 @@ export default function Consulting() {
 
   const label = site?.consulting_label ?? "Consulting";
   return (
-    <section className="v-wrap v-page">
+    <section className="section">
       <Seo title={label} description="Send a consulting enquiry on third-party risk management." />
-      <div className="v-cn" style={{ marginTop: "1rem" }}>
-        <div className="v-cn__l">
-          <p className="v-tag"><i />{label}</p>
-          <h1 className="v-h1" style={{ fontSize: "clamp(3rem,7vw,6rem)" }}>Let’s talk.</h1>
-          <p className="v-lead">Tell me a little about what you need. It takes about a minute, and I reply personally, usually within a few working days.</p>
-          {site && site.consulting_topics.length > 0 && (
-            <ul className="v-svc" aria-label="Areas of work">{site.consulting_topics.map((t) => <li key={t}><span>{t}</span></li>)}</ul>
-          )}
-        </div>
-        <div className="v-card">
-          {done ? (
-            <div className="alert ok" role="status" style={{ marginBottom: 0 }}>
-              <strong>Thank you, your enquiry has been sent.</strong>
-              <p style={{ margin: ".5rem 0 0" }}>What happens next: you will receive a confirmation, and I will reply personally, usually within a few working days.</p>
+      <div className="container narrow">
+        <p className="eyebrow">{label}</p><h1 >Let’s talk</h1>
+        {done ? (
+          <div className="alert ok" role="status">
+            <strong>Thank you, your enquiry has been sent.</strong>
+            <p style={{ margin: ".5rem 0 0" }}>What happens next: you will receive a confirmation, and I will reply personally, usually within a few working days.</p>
+          </div>
+        ) : (
+          <form onSubmit={submit} noValidate>
+            <p className="muted">Tell me a little about what you need. It takes about a minute.</p>
+            {fail && <ErrorBox message={fail} />}
+            <div className="form-grid">
+              <Field label="Name" error={errs.name}>{(p) => <input {...p} value={f.name} onChange={set("name")} autoComplete="name" />}</Field>
+              <Field label="Email" error={errs.email}>{(p) => <input {...p} type="email" value={f.email} onChange={set("email")} autoComplete="email" />}</Field>
+              <Field label="Organisation" error={errs.organisation}>{(p) => <input {...p} value={f.organisation} onChange={set("organisation")} autoComplete="organization" />}</Field>
+              <Field label="Role" error={errs.role}>{(p) => <input {...p} value={f.role} onChange={set("role")} autoComplete="organization-title" />}</Field>
             </div>
-          ) : (
-            <form onSubmit={submit} noValidate>
-              {fail && <ErrorBox message={fail} />}
-              <div className="form-grid">
-                <Field label="Name" error={errs.name}>{(p) => <input {...p} value={f.name} onChange={set("name")} autoComplete="name" />}</Field>
-                <Field label="Email" error={errs.email}>{(p) => <input {...p} type="email" value={f.email} onChange={set("email")} autoComplete="email" />}</Field>
-                <Field label="Organisation" error={errs.organisation}>{(p) => <input {...p} value={f.organisation} onChange={set("organisation")} autoComplete="organization" />}</Field>
-                <Field label="Role" error={errs.role}>{(p) => <input {...p} value={f.role} onChange={set("role")} autoComplete="organization-title" />}</Field>
-              </div>
-              <Field label="What do you need help with?" error={errs.topic}>
-                {(p) => <select {...p} value={f.topic} onChange={set("topic")}><option value="">Select…</option>{site?.consulting_topics.map((t) => <option key={t}>{t}</option>)}</select>}
-              </Field>
-              <Field label="Message (optional)">{(p) => <textarea {...p} value={f.message} onChange={set("message")} />}</Field>
-              <button className="v-btn v-btn--signal v-btn--lg v-btn--block" disabled={busy}>{busy ? "Sending…" : <>Send enquiry <Arrow /></>}</button>
-            </form>
-          )}
-        </div>
+            <Field label="What do you need help with?" error={errs.topic}>
+              {(p) => <select {...p} value={f.topic} onChange={set("topic")}><option value="">Select…</option>{site?.consulting_topics.map((t) => <option key={t}>{t}</option>)}</select>}
+            </Field>
+            <Field label="Message (optional)">{(p) => <textarea {...p} value={f.message} onChange={set("message")} />}</Field>
+            <button className="btn" disabled={busy}>{busy ? "Sending…" : "Send enquiry"}</button>
+          </form>
+        )}
       </div>
     </section>
   );
